@@ -148,7 +148,7 @@ Seeking opportunities in:
 
 ## Connect With Me
 
-- **LinkedIn:** [linkedin.com/in/dawid-siuba-it](https://linkedin.com)
+- **LinkedIn:** [linkedin.com/in/dawid-siuba-it](https://www.linkedin.com/in/dawid-siuba-it)
 - **GitHub:** [github.com/dasiuba](https://github.com/dasiuba)
 
 ---
