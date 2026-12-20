@@ -1,6 +1,6 @@
-# Alpha-5-Helpdesk-Lab
+# Alpha-6-Helpdesk-Lab
 Enterprise-style IT home lab showcasing hands-on experience in IT support, system administration, networking, cybersecurity, virtualization, Active Directory, Windows Server, Linux, endpoint management, and real-world help desk troubleshooting scenarios.
-# Alpha5 Help Desk Lab
+# Alpha6 Help Desk Lab
 
 ## Professional Introduction
 
@@ -10,7 +10,7 @@ This portfolio demonstrates my hands-on technical experience, problem-solving ab
 
 ## Project Overview
 
-The Alpha5 Help Desk Lab is a simulated enterprise IT environment designed to develop practical skills through real-world technical support scenarios, infrastructure administration, security implementation, and troubleshooting.
+The Alpha6 Help Desk Lab is a simulated enterprise IT environment designed to develop practical skills through real-world technical support scenarios, infrastructure administration, security implementation, and troubleshooting.
 ## Network Architecture
 ![alt text](Home-LabDiagram.png)
 ## Certifications
