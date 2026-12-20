@@ -56,9 +56,12 @@ The Alpha6 Help Desk Lab is a simulated enterprise IT environment designed to de
 I added a BOSGAME mini PC and Sodola managed switch to my home-lab environment and installed a type 1 Proxmox hypervisor. The hypervisor also acts as a network router with stateful firewall and NAT capabilities. So far I installed Windows Server 2025 Edition and Kali Linux. 
 
 My Proxmox host has direct connections to three separate subnets through virtual network bridges with the help of the SODOLO switch.
-- vmbr0 (192.168.1.0/24) — Management Network 
-- vmbr1 (192.168.3.0/24) — Alpha6 Domain Network 
-- vmbr2 (192.168.4.0/24) — Kali Linux Cybersecurity Network
+
+| Interface / Subnet | Network Role |
+|---|---|
+| vmbr0 (192.168.1.0/24) | Management Network |
+| vmbr1 (192.168.3.0/24) | Alpha6 Domain Network |
+| vmbr2 (192.168.4.0/24) | Kali Linux Cybersecurity Network |
 
 I implemented stateful firewall rules using iptables to authorize communication between my HP OmniBook and the Alpha6 domain controller while maintaining network segmentation.
 Firewall rule configuration:
@@ -76,18 +79,9 @@ Finally, I successfully validated Active Directory domain authentication from my
 
 This project continues to strengthen my hands-on experience in virtualization, network administration, cybersecurity, and enterprise IT infrastructure.
 
-My Proxmox host has direct connections to three separate subnets through virtual network bridges with the help of the SODOLO switch.
 
-| Interface / Subnet | Network Role |
-|---|---|
-| vmbr0 (192.168.1.0/24) | Management Network |
-| vmbr1 (192.168.3.0/24) | Alpha6 Domain Network |
-| vmbr2 (192.168.4.0/24) | Kali Linux Cybersecurity Network |
 
 When outbound traffic from the two virtual machines passes through vmbr0, NAT masquerading translates their source IP addresses to the outgoing network interface's IP address.
-
-
-
 
 Finally, I successfully validated Active Directory domain authentication from my Hyper-V Windows 11 workstation to my Proxmox-hosted Windows Server 2025 domain controller.
 
