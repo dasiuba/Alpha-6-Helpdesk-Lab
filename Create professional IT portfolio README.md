@@ -11,7 +11,8 @@ This portfolio demonstrates my hands-on technical experience, problem-solving ab
 ## Project Overview
 
 The Alpha5 Help Desk Lab is a simulated enterprise IT environment designed to develop practical skills through real-world technical support scenarios, infrastructure administration, security implementation, and troubleshooting.
-
+## Network Architecture
+![alt text](Home-LabDiagram.png)
 ## Certifications
 
 - CompTIA A+
