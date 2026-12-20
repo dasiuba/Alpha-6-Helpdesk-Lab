@@ -77,9 +77,12 @@ Finally, I successfully validated Active Directory domain authentication from my
 This project continues to strengthen my hands-on experience in virtualization, network administration, cybersecurity, and enterprise IT infrastructure.
 
 My Proxmox host has direct connections to three separate subnets through virtual network bridges with the help of the SODOLO switch.
-| vmbr0 (192.168.1.0/24) | Management Network | 
+
+| Interface / Subnet | Network Role |
+|---|---|
+| vmbr0 (192.168.1.0/24) | Management Network |
 | vmbr1 (192.168.3.0/24) | Alpha6 Domain Network |
-| vmbr2 (192.168.4.0/24) |  Kali Linux Cybersecurity Network |
+| vmbr2 (192.168.4.0/24) | Kali Linux Cybersecurity Network |
 
 When outbound traffic from the two virtual machines passes through vmbr0, NAT masquerading translates their source IP addresses to the outgoing network interface's IP address.
 
