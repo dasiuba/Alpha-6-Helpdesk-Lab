@@ -49,7 +49,9 @@ The Alpha5 Help Desk Lab is a simulated enterprise IT environment designed to de
 - DNS and DHCP configuration
 - Group Policy management
 - Network file shares and permissions
-
+#### Proxmox Type 1 Virtual Environment
+![alt text](<proxmox routing and NAT.png>)
+I added a BOSGAME mini PC and Sodola managed switch to my home-lab environment and installed a type  1 Proxmox hypervisor. The hypervisor also acts as a network router with stateful firewall and NAT capabilities. So far I installed Windows Server 2025 Edition and Kali Linux. My Proxmox host has direct connections to three different subnets with the help of my VLAN Assighnments from the Sodola switch: VMBR0(1.0/24), VMBR1,(3.0/24), and VMBR4(4.0). I created stateful firewall rules to 1.) allow HP 0mniBook traffic, 2.) allow network access between my servers, 3.) Allow established and related connections, 4-10 Accept/Drop routing rules for Kali Linux, 11-13 prevent new connections from entering my home-lab network without a proper firewall rule acception, 14-15 Allow outbound/return traffic on my Windows Server, 16 & 17 blocks remaining forwarding traffic entering or leaving VMBR1. When the two VM's pass through vmbr0, masquerading(NAT) translates their source IP addresses to the outgoing interface's IP address. Finally I validated login between a Hyper-V workstation environment and a Windows Server 2025 Active Directory domain controller. 
 ### Help Desk and Technical Support
 
 - Employee onboarding
