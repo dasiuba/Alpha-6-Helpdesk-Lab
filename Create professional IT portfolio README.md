@@ -50,8 +50,57 @@ The Alpha5 Help Desk Lab is a simulated enterprise IT environment designed to de
 - Group Policy management
 - Network file shares and permissions
 #### Proxmox Type 1 Virtual Environment
+
 ![alt text](<proxmox routing and NAT.png>)
-I added a BOSGAME mini PC and Sodola managed switch to my home-lab environment and installed a type  1 Proxmox hypervisor. The hypervisor also acts as a network router with stateful firewall and NAT capabilities. So far I installed Windows Server 2025 Edition and Kali Linux. My Proxmox host has direct connections to three different subnets with the help of my VLAN Assighnments from the Sodola switch: VMBR0(1.0/24), VMBR1,(3.0/24), and VMBR4(4.0). I created stateful firewall rules to 1.) allow HP 0mniBook traffic, 2.) allow network access between my servers, 3.) Allow established and related connections, 4-10 Accept/Drop routing rules for Kali Linux, 11-13 prevent new connections from entering my home-lab network without a proper firewall rule acception, 14-15 Allow outbound/return traffic on my Windows Server, 16 & 17 blocks remaining forwarding traffic entering or leaving VMBR1. When the two VM's pass through vmbr0, masquerading(NAT) translates their source IP addresses to the outgoing interface's IP address. Finally I validated login between a Hyper-V workstation environment and a Windows Server 2025 Active Directory domain controller. 
+
+I added a BOSGAME mini PC and Sodola managed switch to my home-lab environment and installed a type 1 Proxmox hypervisor. The hypervisor also acts as a network router with stateful firewall and NAT capabilities. So far I installed Windows Server 2025 Edition and Kali Linux. 
+
+My Proxmox host has direct connections to three separate subnets through virtual network bridges with the help of the SODOLO switch.
+vmbr0 (192.168.1.0/24) — Management Network
+vmbr1 (192.168.3.0/24) — Alpha6 Domain Network
+vmbr2 (192.168.4.0/24) — Kali Linux Cybersecurity Network
+
+I implemented stateful firewall rules using iptables to authorize communication between my HP OmniBook and the Alpha6 domain controller while maintaining network segmentation.
+Firewall rule configuration:
+Rule 1: Allows authorized HP OmniBook traffic to the domain controller.
+Rule 2: Permits specific communication between my servers.
+Rule 3: Allows established and related connections.
+Rules 4–10: Manage authorized and restricted forwarding traffic for Kali Linux.
+Rules 11–13: Restrict new outbound connections from the Alpha6 network to private IP ranges.
+Rules 14–15: Permit Windows Server outbound and established return traffic.
+Rules 16–17: Block remaining unauthorized forwarding traffic entering or leaving vmbr1.
+
+When outbound traffic from the two virtual machines passes through vmbr0, NAT masquerading translates their source IP addresses to the outgoing network interface's IP address.
+
+![alt text](WIN11DomainValidation.png)
+
+Finally, I successfully validated Active Directory domain authentication from my Hyper-V Windows 11 workstation to my Proxmox-hosted Windows Server 2025 domain controller.
+
+This project continues to strengthen my hands-on experience in virtualization, network administration, cybersecurity, and enterprise IT infrastructure.
+
+My Proxmox host has direct connections to three separate subnets through virtual network bridges with the help of the SODOLO switch.
+vmbr0 (192.168.1.0/24) — Management Network
+vmbr1 (192.168.3.0/24) — Alpha6 Domain Network
+vmbr2 (192.168.4.0/24) — Kali Linux Cybersecurity Network
+
+I implemented stateful firewall rules using iptables to authorize communication between my HP OmniBook and the Alpha6 domain controller while maintaining network segmentation.
+Firewall rule configuration:
+Rule 1: Allows authorized HP OmniBook traffic to the domain controller.
+Rule 2: Permits specific communication between my servers.
+Rule 3: Allows established and related connections.
+Rules 4–10: Manage authorized and restricted forwarding traffic for Kali Linux.
+Rules 11–13: Restrict new outbound connections from the Alpha6 network to private IP ranges.
+Rules 14–15: Permit Windows Server outbound and established return traffic.
+Rules 16–17: Block remaining unauthorized forwarding traffic entering or leaving vmbr1.
+
+When outbound traffic from the two virtual machines passes through vmbr0, NAT masquerading translates their source IP addresses to the outgoing network interface's IP address.
+
+![alt text](WIN11DomainValidation.png)
+
+Finally, I successfully validated Active Directory domain authentication from my Hyper-V Windows 11 workstation to my Proxmox-hosted Windows Server 2025 domain controller.
+
+This project continues to strengthen my hands-on experience in virtualization, network administration, cybersecurity, and enterprise IT infrastructure.
+
 ### Help Desk and Technical Support
 
 - Employee onboarding
