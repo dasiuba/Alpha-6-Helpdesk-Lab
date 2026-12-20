@@ -1,6 +1,5 @@
 # Alpha-6-Helpdesk-Lab
 Enterprise-style IT home lab showcasing hands-on experience in IT support, system administration, networking, cybersecurity, virtualization, Active Directory, Windows Server, Linux, endpoint management, and real-world help desk troubleshooting scenarios.
-# Alpha6 Help Desk Lab
 
 ## Professional Introduction
 
@@ -12,7 +11,9 @@ This portfolio demonstrates my hands-on technical experience, problem-solving ab
 
 The Alpha6 Help Desk Lab is a simulated enterprise IT environment designed to develop practical skills through real-world technical support scenarios, infrastructure administration, security implementation, and troubleshooting.
 ## Network Architecture
-![alt text](Home-LabDiagram.png)
+
+![Alpha6 Home Lab Network Architecture](Home-LabDiagram.png)
+
 ## Certifications
 
 - CompTIA A+
@@ -51,11 +52,11 @@ The Alpha6 Help Desk Lab is a simulated enterprise IT environment designed to de
 - Network file shares and permissions
 #### Proxmox Type 1 Virtual Environment
 
-![alt text](<proxmox routing and NAT.png>)
+![Proxmox Routing and NAT Diagram](<proxmox routing and NAT.png>)
 
-I added a BOSGAME mini PC and Sodola managed switch to my home-lab environment and installed a type 1 Proxmox hypervisor. The hypervisor also acts as a network router with stateful firewall and NAT capabilities. So far I installed Windows Server 2025 Edition and Kali Linux. 
+I added a BOSGAME mini PC and SODOLA managed switch to my home-lab environment and installed a type 1 Proxmox hypervisor. The hypervisor also acts as a network router with stateful firewall and NAT capabilities. So far I installed Windows Server 2025 Edition and Kali Linux. 
 
-My Proxmox host has direct connections to three separate subnets through virtual network bridges with the help of the SODOLO switch.
+My Proxmox host has direct connections to three separate subnets through virtual network bridges with the help of the SODOLA switch.
 
 | Interface / Subnet | Network Role |
 |---|---|
@@ -77,15 +78,9 @@ When outbound traffic from the two virtual machines passes through vmbr0, NAT ma
 
 Finally, I successfully validated Active Directory domain authentication from my Hyper-V Windows 11 workstation to my Proxmox-hosted Windows Server 2025 domain controller.
 
-This project continues to strengthen my hands-on experience in virtualization, network administration, cybersecurity, and enterprise IT infrastructure.
-
-
-
-When outbound traffic from the two virtual machines passes through vmbr0, NAT masquerading translates their source IP addresses to the outgoing network interface's IP address.
-
-Finally, I successfully validated Active Directory domain authentication from my Hyper-V Windows 11 workstation to my Proxmox-hosted Windows Server 2025 domain controller.
-
 <img width="691" height="987" alt="WIN11DomainValidation" src="https://github.com/user-attachments/assets/59c6c698-33b2-4d03-b79b-07045f809657" />
+
+*PowerShell verification confirming `WIN11-ALPHA6-01` domain join to `CMDCenter.Alpha6.net`, `SYSVOL` connectivity, and `IT Users` security group policy application.*
 
 This project continues to strengthen my hands-on experience in virtualization, network administration, cybersecurity, and enterprise IT infrastructure.
 
@@ -153,8 +148,8 @@ Seeking opportunities in:
 
 ## Connect With Me
 
-- LinkedIn: www.linkedin.com/in/dawid-s-2a7747140
-- GitHub: [dasiuba](https://github.com/dasiuba)
+- **LinkedIn:** [linkedin.com/in/dawid-siuba-it](https://linkedin.com)
+- **GitHub:** [github.com/dasiuba](https://github.com/dasiuba)
 
 ---
 
