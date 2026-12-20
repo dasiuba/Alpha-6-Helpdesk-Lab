@@ -81,16 +81,6 @@ vmbr0 (192.168.1.0/24) — Management Network
 vmbr1 (192.168.3.0/24) — Alpha6 Domain Network
 vmbr2 (192.168.4.0/24) — Kali Linux Cybersecurity Network
 
-I implemented stateful firewall rules using iptables to authorize communication between my HP OmniBook and the Alpha6 domain controller while maintaining network segmentation.
-Firewall rule configuration:
-Rule 1: Allows authorized HP OmniBook traffic to the domain controller.
-Rule 2: Permits specific communication between my servers.
-Rule 3: Allows established and related connections.
-Rules 4–10: Manage authorized and restricted forwarding traffic for Kali Linux.
-Rules 11–13: Restrict new outbound connections from the Alpha6 network to private IP ranges.
-Rules 14–15: Permit Windows Server outbound and established return traffic.
-Rules 16–17: Block remaining unauthorized forwarding traffic entering or leaving vmbr1.
-
 When outbound traffic from the two virtual machines passes through vmbr0, NAT masquerading translates their source IP addresses to the outgoing network interface's IP address.
 
 
