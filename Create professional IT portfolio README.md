@@ -72,7 +72,7 @@ Rules 16–17: Block remaining unauthorized forwarding traffic entering or leavi
 
 When outbound traffic from the two virtual machines passes through vmbr0, NAT masquerading translates their source IP addresses to the outgoing network interface's IP address.
 
-![alt text](WIN11DomainValidation.png)
+<img width="691" height="987" alt="WIN11DomainValidation" src="https://github.com/user-attachments/assets/59c6c698-33b2-4d03-b79b-07045f809657" />
 
 Finally, I successfully validated Active Directory domain authentication from my Hyper-V Windows 11 workstation to my Proxmox-hosted Windows Server 2025 domain controller.
 
@@ -95,7 +95,7 @@ Rules 16–17: Block remaining unauthorized forwarding traffic entering or leavi
 
 When outbound traffic from the two virtual machines passes through vmbr0, NAT masquerading translates their source IP addresses to the outgoing network interface's IP address.
 
-<img width="691" height="987" alt="WIN11DomainValidation" src="https://github.com/user-attachments/assets/59c6c698-33b2-4d03-b79b-07045f809657" />
+
 
 
 Finally, I successfully validated Active Directory domain authentication from my Hyper-V Windows 11 workstation to my Proxmox-hosted Windows Server 2025 domain controller.
