@@ -13,6 +13,11 @@ The Alpha6 Help Desk Lab is a simulated enterprise IT environment designed to de
 ## Network Architecture
 
 ![Alpha6 Home Lab Network Architecture](Home-LabDiagram.png)
+My Proxmox host connects three separate subnets using Linux virtual bridges, a managed SODOLA switch, and an isolated internal network for Kali Linux.
+
+## Project Documentation
+
+- [01 - Proxmox VE Installation and Configuration](Documentation/01-Proxmox-Installation/README.md)
 
 ## Certifications
 
@@ -80,7 +85,9 @@ Finally, I successfully validated Active Directory domain authentication from my
 
 <img width="691" height="987" alt="WIN11DomainValidation" src="https://github.com/user-attachments/assets/59c6c698-33b2-4d03-b79b-07045f809657" />
 
-*PowerShell verification confirming `WIN11-ALPHA6-01` domain join to `CMDCenter.Alpha6.net`, `SYSVOL` connectivity, and `IT Users` security group policy application.*
+*PowerShell verification confirming `WIN11-ALPHA6-01`
+domain membership in `CMDCenter.Alpha6.net`,
+SYSVOL connectivity, and IT Users security group membership.*
 
 This project continues to strengthen my hands-on experience in virtualization, network administration, cybersecurity, and enterprise IT infrastructure.
 
