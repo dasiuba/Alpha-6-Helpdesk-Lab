@@ -34,7 +34,8 @@ I accessed the mini PC's BIOS and verified that CPU
 virtualization was enabled and USB boot was available.
 
 <img width="658" height="370" alt="BIOSBootOrderMiniPC" src="https://github.com/user-attachments/assets/7e818ac8-68a7-4c81-8446-328cfa4eeaec" />
-BIOS boot sequence set to  USB Device.
+
+ BIOS boot sequence set to  USB Device. 
 
 ## Phase 2 - Bootable Installation Media
 
@@ -45,7 +46,8 @@ After inserting the USB drive into the mini PC, I booted
 into the Proxmox installer.
 
 <img width="359" height="637" alt="image" src="https://github.com/user-attachments/assets/88526a2c-5367-433a-a0d4-536b85ac6ee4" />
-Proxmox configuration using Rufus Operating system Installer.
+
+Creation of bootable Proxmox VE installation media using Rufus.
 
 ## Phase 3 - Proxmox Installation
 
@@ -61,6 +63,7 @@ virtual machine storage management.
 Connected to the Proxmox host from Windows PowerShell: ssh root@192.168.1.250
 
 <img width="560" height="315" alt="ProxMoxInfopng" src="https://github.com/user-attachments/assets/77c0bf50-65d5-482d-8487-4e0e4cc58244" />
+
 Verification of Proxmox installation and storage configuration.
 
 ## Phase 4 - Initial Host Configuration
@@ -77,6 +80,7 @@ management network and administrative credentials.
 | Time Zone | America/Chicago |
 
 <img width="559" height="138" alt="image" src="https://github.com/user-attachments/assets/2e93d1c9-d4a7-4ca2-88f7-775dfc907928" />
+
 Static IPv4 addressing and management bridge configuration.
 
 ## Phase 5 - Remote Management
@@ -88,6 +92,7 @@ I also established SSH connectivity for command-line
 administration and infrastructure verification.
 
 <img width="839" height="497" alt="image" src="https://github.com/user-attachments/assets/010c48a1-dab2-4994-a5cc-808b05c29287" />
+
 Remote infrastructure administration from the HP OmniBook.
 
 ## Phase 6 - Installation Verification
@@ -104,6 +109,7 @@ ip route
 qm list
 ```
 <img width="1061" height="938" alt="image" src="https://github.com/user-attachments/assets/83f65332-a2b2-434a-b20b-1ecf9648e532" />
+
 Command-line validation of system resources, networking and virtual machine inventory.
 
 ## Skills Demonstrated
