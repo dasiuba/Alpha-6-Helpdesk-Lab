@@ -13,6 +13,7 @@ The Alpha6 Help Desk Lab is a simulated enterprise IT environment designed to de
 ## Network Architecture
 
 ![Alpha6 Home Lab Network Architecture](Home-LabDiagram.png)
+
 My Proxmox host connects three separate subnets using Linux virtual bridges, a managed SODOLA switch, and an isolated internal network for Kali Linux.
 
 ## Project Documentation
