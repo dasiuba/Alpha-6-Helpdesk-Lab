@@ -36,7 +36,7 @@ I prepared the Kali Linux installer ISO for deployment on Proxmox.
 3. Upload the ISO to an ISO-capable Proxmox storage location.
 
 <p align="center">
-  <img width="1914" height="248" alt="Proxmox ISO Images" src="https://github.com/user-attachments/assets/bb8e2a6b-9530-4765-935e-085bc7a4f28c" />
+  <img width="1914" height="248" alt="Screenshot 2026-12-25 225502" src="https://github.com/user-attachments/assets/075db678-575c-48e3-81b1-b3b807ce6fb3" />
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@ I created VM 100 on pve01, assigned memory and virtual storage, and connected it
 I used a dedicated internal Linux bridge so the Kali network could be controlled separately from the management and domain networks.
 
 <p align="center">
-  <img width="780" height="432" alt="Kali Virtual Machine Hardware" src="https://github.com/user-attachments/assets/e0c9a859-fbf6-45ea-af47-ad18e460131c" />
+  <img width="780" height="432" alt="Screenshot 2026-12-25 225603" src="https://github.com/user-attachments/assets/d80da209-a304-4911-ab9a-1a51bb25f640" />
 </p>
 
 <p align="center">
@@ -86,7 +86,7 @@ I configured static IPv4 addressing for Kali rather than relying on DHCP.
 | DNS resolver | 1.1.1.1 |
 
 <p align="center">
-  <img width="1068" height="366" alt="Kali Static IPv4 Configuration" src="https://github.com/user-attachments/assets/8408ea91-5781-4852-9239-8405ddf52f65" />
+<img width="1068" height="250" alt="Screenshot 2026-12-25 230058" src="https://github.com/user-attachments/assets/fbc1a81b-7ea5-45e1-8606-7b4fef5eba14" />
 </p>
 
 <p align="center">
