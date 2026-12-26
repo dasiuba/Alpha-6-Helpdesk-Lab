@@ -12,7 +12,13 @@ This portfolio demonstrates my hands-on technical experience, problem-solving ab
 The Alpha6 Help Desk Lab is a simulated enterprise IT environment designed to develop practical skills through real-world technical support scenarios, infrastructure administration, security implementation, and troubleshooting.
 ## Network Architecture
 
-![Alpha6 Home Lab Network Architecture](Home-LabDiagram.png)
+<p align="center">
+  <img src="Home-LabDiagram.png" alt="Alpha6 Home Lab Network Architecture" width="850" />
+</p>
+
+<p align="center">
+  <em>Alpha6 enterprise-style home lab network architecture.</em>
+</p>
 
 My Proxmox host connects three separate subnets using Linux virtual bridges, a managed SODOLA switch, and an isolated internal network for Kali Linux.
 
@@ -58,7 +64,13 @@ My Proxmox host connects three separate subnets using Linux virtual bridges, a m
 - Network file shares and permissions
 #### Proxmox Type 1 Virtual Environment
 
-![Proxmox Routing and NAT Diagram](<proxmox routing and NAT.png>)
+<p align="center">
+  <img src="proxmox%20routing%20and%20NAT.png" alt="Proxmox Routing and NAT Diagram" width="850" />
+</p>
+
+<p align="center">
+  <em>Proxmox network segmentation, stateful firewall, routing and NAT configuration.</em>
+</p>
 
 I added a BOSGAME mini PC and SODOLA managed switch to my home-lab environment and installed a type 1 Proxmox hypervisor. The hypervisor also acts as a network router with stateful firewall and NAT capabilities. So far I installed Windows Server 2025 Edition and Kali Linux. 
 
@@ -84,11 +96,16 @@ When outbound traffic from the two virtual machines passes through vmbr0, NAT ma
 
 Finally, I successfully validated Active Directory domain authentication from my Hyper-V Windows 11 workstation to my Proxmox-hosted Windows Server 2025 domain controller.
 
-<img width="691" height="987" alt="WIN11DomainValidation" src="https://github.com/user-attachments/assets/59c6c698-33b2-4d03-b79b-07045f809657" />
+<p align="center">
+  <img width="691" height="987" alt="Windows 11 Domain Validation"
+  src="https://github.com/user-attachments/assets/59c6c698-33b2-4d03-b79b-07045f809657" />
+</p>
 
-*PowerShell verification confirming `WIN11-ALPHA6-01`
+<p align="center">
+  <em>PowerShell verification confirming `WIN11-ALPHA6-01`
 domain membership in `CMDCenter.Alpha6.net`,
-SYSVOL connectivity, and IT Users security group membership.*
+SYSVOL connectivity, and IT Users security group membership.</em>
+</p>
 
 This project continues to strengthen my hands-on experience in virtualization, network administration, cybersecurity, and enterprise IT infrastructure.
 
