@@ -1,8 +1,9 @@
 # Alpha5 to Alpha6 Active Directory Migration
 
-<img width="1536" height="1024" alt="Designer (1)" src="https://github.com/user-attachments/assets/774df058-b103-411c-a293-217611055c41" 
-
-This diagram illustrates the Active Directory architecture of my CMDCenter.Alpha6.net home lab environment, deployed on Windows Server 2025 Datacenter. It highlights the forest and domain structure, organizational containers, DNS configuration, and domain controller at 192.168.3.254. Using PowerShell, I verified the domain configuration, Global Catalog status, and all five FSMO roles, demonstrating hands-on experience in Active Directory administration, identity management, and Windows Server infrastructure validation. 
+<p align="center">
+<img width="1536" height="1024" alt="Designer (1)" src="https://github.com/user-attachments/assets/774df058-b103-411c-a293-217611055c41" />
+</p>
+<p align="center">This diagram illustrates the Active Directory architecture of my CMDCenter.Alpha6.net home lab environment, deployed on Windows Server 2025 Datacenter. It highlights the forest and domain structure, organizational containers, DNS configuration, and domain controller at 192.168.3.254. Using PowerShell, I verified the domain configuration, Global Catalog status, and all five FSMO roles, demonstrating hands-on experience in Active Directory administration, identity management, and Windows Server infrastructure validation. </p>
 ## Project Overview
 
 I migrated my existing Alpha5 Active Directory environment from Microsoft Hyper-V to a new Windows Server 2025 domain controller hosted on Proxmox VE.
