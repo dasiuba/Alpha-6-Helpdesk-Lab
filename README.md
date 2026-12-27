@@ -25,8 +25,8 @@ My Proxmox host connects three separate subnets using Linux virtual bridges, a m
 ## Project Documentation
 
 - [01 - Proxmox VE Installation and Configuration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/01-Proxmox-Installation/README.md)
-- [04 - Kali Linux Installation and Configuration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/04-Kali-Linux/README.md)
-- [05 - Windows Server 2025 Installation and Configuration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/05-Windows-Server-2025/README.md)
+- [03 - Kali Linux Installation and Configuration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/03-Kali-Linux/README.md)
+- [04 - Windows Server 2025 Installation and Configuration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/04-Windows-Server-2025/README.md)
 
 ## Certifications
 
