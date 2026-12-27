@@ -467,4 +467,4 @@ I successfully validated network communication, DNS resolution, domain membershi
 
 ---
 
-[Return to Alpha6 Help Desk Lab](../../README.md)
+[Return to Alpha6 Help Desk Lab](../README.md)

@@ -61,6 +61,14 @@ Find-NetRoute -RemoteIPAddress 192.168.3.254
 
 I configured a SODOLA managed switch to organize physical network connectivity and implemented VLAN 20 as part of my Proxmox network configuration.
 
+<p align="center">
+  <img src="../Screenshot 2026-12-26 191308.png" alt="VLAN 20 courtesy SODOLA Managed Switch" />
+</p>
+
+<p align="center">
+  <em>VLAN 20 courtesy SODOLA Managed Switch</em>
+</p>
+
 Within Proxmox, I configured separate Linux virtual bridges for the management, Windows Server and Kali Linux networks.
 
 | Bridge | Network | Interface Address |
@@ -81,6 +89,9 @@ ip route
 cat /etc/network/interfaces
 bridge vlan show
 ```
+<p align="center">
+  <img src="../image-1.png" alt="Proxmox network verification" />
+</p>
 
 ## Phase 3 - Stateful Firewall and NAT Configuration
 
@@ -92,6 +103,9 @@ After installing Proxmox, Kali Linux and Windows Server 2025, I configured a Lin
 apt update
 apt install iptables iptables-persistent netfilter-persistent
 ```
+<p align="center">
+  <img src="../image-3.png" alt="Firewall package installation" />
+</p>
 
 ### Enable IPv4 Forwarding
 
@@ -120,6 +134,14 @@ The Linux routing table determines the destination path of network traffic, whil
 - Permit outbound internet connectivity for both server virtual machines.
 - Block remaining unauthorized forwarding traffic entering or leaving the server networks.
 
+<p align="center">
+  <img src="../image-5.png" alt="IP route and iptables verification" />
+</p>
+
+<p align="center">
+  <em>IP route and iptables commands displaying destination addresses and accepted/blocked network traffic.</em>
+</p>
+
 ### NAT Masquerading
 
 NAT masquerading allows both server virtual machines to access external networks through the outgoing Proxmox management interface.
@@ -131,6 +153,13 @@ iptables -t nat -A POSTROUTING \
 iptables -t nat -A POSTROUTING \
 -s 192.168.4.250/32 -o vmbr0 -j MASQUERADE
 ```
+<p align="center">
+  <img src="../image-4.png" alt="NAT masquerading verification" />
+</p>
+
+<p align="center">
+  <em>Security addition: 4.250 and 3.254 are hiding behind vmbr0 (192.168.1.0 network).</em>
+</p>
 
 When outbound traffic passes through vmbr0, NAT translates the source IPv4 addresses to the outgoing interface address of 192.168.1.250.
 
@@ -150,13 +179,7 @@ iptables -t nat -S
 systemctl is-enabled netfilter-persistent
 ```
 
-<p align="center">
-  <img width="1563" height="729" alt="Proxmox Stateful Firewall and Routing Configuration" src="https://github.com/user-attachments/assets/faf71595-0585-4280-a5e2-d8489fb942d5" />
-</p>
 
-<p align="center">
-  <em>Proxmox routing table, stateful firewall rules and NAT masquerading configuration.</em>
-</p>
 
 ## Phase 4 - Server Network Configuration
 
@@ -182,6 +205,10 @@ Get-NetRoute -AddressFamily IPv4
 Get-DnsClientServerAddress
 ```
 
+<p align="center">
+  <img src="../image-6.png" alt="Windows Server network verification" />
+</p>
+
 ### Kali Linux Network Verification
 
 ```bash
@@ -189,6 +216,9 @@ nmcli connection show
 ip -br -4 addr show
 ip route
 ```
+<p align="center">
+  <img src="../image-7.png" alt="Kali Linux network verification" />
+</p>
 
 ## Phase 5 - SSH Jump Host and Remote Desktop
 
@@ -246,6 +276,9 @@ mstsc /v:127.0.0.1:23389
 Test-NetConnection 127.0.0.1 -Port 13389
 Test-NetConnection 127.0.0.1 -Port 23389
 ```
+<p align="center">
+  <img src="../image-8.png" alt="SSH tunnel verification" />
+</p>
 
 ## Phase 6 - Hyper-V Network Integration
 
@@ -273,6 +306,13 @@ Get-VMSwitch
 Get-NetNat
 Get-NetIPConfiguration
 ```
+<p align="center">
+  <img src="../image-9.png" alt="Hyper-V network verification" />
+</p>
+
+<p align="center">
+  <em>OmniBook AD-Lab-NAT for Hyper-V internet address information.</em>
+</p>
 
 ### Virtual Machine Network Adapter
 
@@ -290,6 +330,13 @@ Connect-VMNetworkAdapter `
 Get-VMNetworkAdapter -VMName "WIN11PRO#2" |
     Format-Table VMName,SwitchName,Status
 ```
+<p align="center">
+  <img src="../image-10.png" alt="Hyper-V virtual machine switch name" />
+</p>
+
+<p align="center">
+  <em>WIN11PRO#2 Hyper-V virtual machine switch name.</em>
+</p>
 
 ## Phase 7 - Windows 11 Domain Workstation Configuration
 
@@ -324,6 +371,9 @@ Set-DnsClientServerAddress `
 
 Clear-DnsClientCache
 ```
+<p align="center">
+  <img src="../image-11.png" alt="Domain workstation network configuration" />
+</p>
 
 Hyper-V NAT translates outbound virtual workstation traffic through the HP OmniBook, which uses its persistent static route to reach the Alpha6 domain controller through Proxmox.
 
