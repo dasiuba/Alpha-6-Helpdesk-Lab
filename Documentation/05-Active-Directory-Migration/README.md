@@ -30,8 +30,10 @@ Get-WindowsFeature AD-Domain-Services,DNS,GPMC
 Get-SmbShare -Name SYSVOL,NETLOGON
 dcdiag
 ```
+<p align="center">
 <img width="1115" height="923" alt="image" src="https://github.com/user-attachments/assets/bf7b501e-0403-4887-b0f8-6cce8583442f" />
-Active-Directory Information via powershell
+</p>
+<p align="center">Active-Directory Information via powershell</p>
 
 I also verified my existing Proxmox recovery snapshots.
 
@@ -40,8 +42,10 @@ qm listsnapshot 101
 ```
 Recovery Snapshot via "ssh root@192.168.1.250" command.
 
+<p align="center">
 <img width="938" height="220" alt="image" src="https://github.com/user-attachments/assets/136e1491-4985-40fc-9a14-769b2b3c5fe9" />
-Snapshot of Windows Server 2025 VM on Proxmox Hypervisor PC 
+</p>
+<p align="center">Snapshot of Windows Server 2025 VM on Proxmox Hypervisor PC </p>
 
 
 ## Phase 2 - Export Alpha5 Active Directory Objects
@@ -184,8 +188,10 @@ I transferred the exported Active Directory data from my original Hyper-V enviro
 
 The migration files were stored in:
 
+<p align="center">
 <img width="1125" height="309" alt="image" src="https://github.com/user-attachments/assets/201b0c82-ff20-42af-9a5d-ea4422df67e9" />
-AD Migration Files
+</p>
+<p align="center">AD Migration Files</p>
 
 ```text
 C:\AD-Migration
@@ -528,8 +534,10 @@ CMDCenter.Alpha6.net
 └── Domain Controllers
 ```
 
+<p align="center">
 <img width="1522" height="535" alt="image" src="https://github.com/user-attachments/assets/f9ce6452-2bdd-4ddb-887f-6950f492f9c9" />
-Active Directory Users & Groups and Group Policy Management Screenshots
+</p>
+<p align="center">Active Directory Users & Groups and Group Policy Management Screenshots</p>
 
 ## Phase 6 - Active Directory Verification
 
@@ -575,8 +583,10 @@ Get-GPO -All |
     Format-Table DisplayName,GpoStatus
 ```
 
+<p align="center">
 <img width="1118" height="665" alt="image" src="https://github.com/user-attachments/assets/c414e5b8-38ac-4108-abbf-3a5399d25b3d" />
-Windows 2025 Server Powershell Active Directory Users and Group Policies Output
+</p>
+<p align="center">Windows 2025 Server Powershell Active Directory Users and Group Policies Output</p>
 
 ## Phase 7 - Post-Migration Snapshot
 
@@ -605,8 +615,10 @@ Test-ComputerSecureChannel -Verbose
 
 gpresult /r
 ```
+<p align="center">
 <img width="1327" height="835" alt="image" src="https://github.com/user-attachments/assets/26cd0200-13c9-4ebd-8054-2a489a0b141c" />
-WIN11-ALPHA6-01
+</p>
+<p align="center">WIN11-ALPHA6-01</p>
 
 ## Skills Demonstrated
 
