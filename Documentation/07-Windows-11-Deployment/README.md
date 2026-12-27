@@ -6,8 +6,12 @@ I deployed a new Windows 11 Pro virtual machine on my HP OmniBook using Microsof
 
 The objective was to establish a domain-joined workstation within the Alpha6 Active Directory environment while preserving my existing Alpha5 virtual machines.
 
+<p align="center">
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/f9f7ed3e-41a3-43bf-bb7d-b244456d8651" />
+</p>
+<p align="center">
 This project demonstrates Windows operating system deployment, virtual networking, Active Directory integration, Group Policy administration and technical troubleshooting.
-
+</p>
 ## Project Information
 
 | Record | Details |
