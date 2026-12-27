@@ -25,8 +25,14 @@ My Proxmox host connects three separate subnets using Linux virtual bridges, a m
 ## Project Documentation
 
 - [01 - Proxmox VE Installation and Configuration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/01-Proxmox-Installation/README.md)
+- [02 - Routing, NAT, Firewall and VLAN Configuration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/02-Routing-NAT-Firewall-VLAN/README.md)
 - [03 - Kali Linux Installation and Configuration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/03-Kali-Linux/README.md)
 - [04 - Windows Server 2025 Installation and Configuration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/04-Windows-Server-2025/README.md)
+- [05 - Alpha5 to Alpha6 Active Directory Migration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/05-Active-Directory-Migration/README.md)
+- [06 - HP OmniBook Domain Integration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/06-OmniBook-Domain-Integration/README.md)
+- [07 - Windows 11 Pro Deployment](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/07-Windows-11-Deployment/README.md)
+- [08 - Group Policy and RSAT Administration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/08-Group-Policy-and-RSAT/README.md)
+- [09 - Infrastructure Troubleshooting and Validation](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/09-Troubleshooting/README.md)
 
 ## Certifications
 
