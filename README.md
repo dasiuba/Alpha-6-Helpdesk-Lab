@@ -13,7 +13,7 @@ The Alpha6 Help Desk Lab is a simulated enterprise IT environment designed to de
 ## Network Architecture
 
 <p align="center">
-  <img src="Home-LabDiagram.png" alt="Alpha6 Home Lab Network Architecture" width="850" />
+  <img src="Documentation/Home-LabDiagram.png" alt="Alpha6 Home Lab Network Architecture" width="850" />
 </p>
 
 <p align="center">
@@ -67,7 +67,7 @@ My Proxmox host connects three separate subnets using Linux virtual bridges, a m
 #### Proxmox Type 1 Virtual Environment
 
 <p align="center">
-  <img src="proxmox%20routing%20and%20NAT.png" alt="Proxmox Routing and NAT Diagram" width="850" />
+  <img src="Documentation/proxmox%20routing%20and%20NAT.png" alt="Proxmox Routing and NAT Diagram" width="850" />
 </p>
 
 <p align="center">
