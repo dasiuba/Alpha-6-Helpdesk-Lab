@@ -1,470 +1,183 @@
-# Network Architecture, Routing and Firewall Configuration
+# Alpha-6-Helpdesk-Lab
+Enterprise-style IT home lab showcasing hands-on experience in IT support, system administration, networking, cybersecurity, virtualization, Active Directory, Windows Server, Linux, endpoint management, and real-world help desk troubleshooting scenarios.
+
+## Professional Introduction
+
+IT professional with an Associate Degree in IT Security and CompTIA A+ and Network+ certifications. Passionate about IT infrastructure, technical support, system administration, networking, and cybersecurity.
+
+This portfolio demonstrates my hands-on technical experience, problem-solving abilities, and commitment to continuous professional development.
 
 ## Project Overview
 
-Once I installed my home lab infrastructure, I configured four separate IPv4 subnets to manage internal and external network traffic across my Proxmox and Hyper-V environments.
+The Alpha6 Help Desk Lab is a simulated enterprise IT environment designed to develop practical skills through real-world technical support scenarios, infrastructure administration, security implementation, and troubleshooting.
+## Network Architecture
 
-## Network Addressing
+<p align="center">
+  <img src="Home-LabDiagram.png" alt="Alpha6 Home Lab Network Architecture" width="850" />
+</p>
 
-| Network | Purpose |
+<p align="center">
+  <em>Alpha6 enterprise-style home lab network architecture.</em>
+</p>
+
+My Proxmox host connects three separate subnets using Linux virtual bridges, a managed SODOLA switch, and an isolated internal network for Kali Linux.
+
+## Project Documentation
+
+- [01 - Proxmox VE Installation and Configuration](Documentation/01-Proxmox-Installation/README.md)
+- [04 - Kali Linux Installation and Configuration](Documentation/04-Kali-Linux/README.md)
+- [05 - Windows Server 2025 Installation and Configuration](Documentation/05-Windows-Server-2025/README.md)
+
+## Certifications
+
+- CompTIA A+
+- CompTIA Network+
+
+### Certifications in Progress / Future Goals
+
+- CompTIA Security+
+- Cisco CCNA
+- CompTIA AI+
+
+## Technologies and Tools
+
+| Category | Technologies |
 |---|---|
-| 192.168.1.0/24 | Home network and infrastructure management |
-| 192.168.2.0/24 | Hyper-V virtual workstation network |
-| 192.168.3.0/24 | Alpha6 Active Directory network |
-| 192.168.4.0/24 | Kali Linux cybersecurity network |
+| Virtualization | Proxmox VE, Microsoft Hyper-V |
+| Operating Systems | Windows Server, Windows 11, Kali Linux |
+| Identity Management | Active Directory, Group Policy |
+| Networking | DNS, DHCP, TCP/IP, SMB |
+| IT Service Management | ManageEngine ServiceDesk Plus, ServiceNow, Spiceworks |
+| Endpoint Management | ManageEngine Endpoint Central |
+| Automation | PowerShell, Command Prompt |
+| Cybersecurity | AD CS, PKI, SSL/TLS, OpenSSL |
+| Email Services | hMailServer, SMTP, IMAP |
+| Software Deployment | Microsoft 365, MSI, Group Policy |
 
-## Infrastructure Components
+## Hands-On Projects
 
-| Device | IPv4 Address | Role |
-|---|---|---|
-| Linksys Router | 192.168.1.1 | Internet gateway |
-| HP OmniBook | 192.168.1.197 | Management workstation and Hyper-V host |
-| SODOLA Managed Switch | — | Physical network connectivity and VLAN management |
-| Proxmox pve01 | 192.168.1.250 | Hypervisor, router, firewall and NAT |
-| AD-LAB-NAT | 192.168.2.1 | Hyper-V NAT gateway |
-| Windows 11 Pro | 192.168.2.52 | Alpha6 domain workstation |
-| Windows Server 2025 | 192.168.3.254 | Active Directory and DNS |
-| Kali Linux | 192.168.4.250 | Linux administration and cybersecurity |
+### IT Infrastructure and Administration
 
-## Phase 1 - Windows Routing Configuration
-
-I began by configuring IPv4 forwarding on my Windows 11 HP OmniBook using administrative PowerShell.
-
-```powershell
-Set-NetIPInterface -AddressFamily IPv4 -Forwarding Enabled
-```
-
-Next, I added a persistent static route to the Alpha6 network.
-
-```powershell
-route -p add 192.168.3.0 mask 255.255.255.0 192.168.1.250
-```
-
-This instructs my OmniBook to use the Proxmox host at 192.168.1.250 as the next-hop router for the Alpha6 subnet, supporting Remote Desktop, Active Directory authentication and other authorized network services.
-
-### Routing Verification
-
-```powershell
-route print -4
-Find-NetRoute -RemoteIPAddress 192.168.3.254
-```
+- Windows Server administration
+- Active Directory domain configuration
+- User accounts and security groups
+- DNS and DHCP configuration
+- Group Policy management
+- Network file shares and permissions
+#### Proxmox Type 1 Virtual Environment
 
 <p align="center">
-  <img width="1069" height="162" alt="Windows Persistent Routing Table" src="https://github.com/user-attachments/assets/07e38cc9-16e4-47bb-a4bb-4be783816b56" />
+  <img src="proxmox%20routing%20and%20NAT.png" alt="Proxmox Routing and NAT Diagram" width="850" />
 </p>
 
 <p align="center">
-  <em>Verification of the Windows IPv4 routing table and persistent static route.</em>
+  <em>Proxmox network segmentation, stateful firewall, routing and NAT configuration.</em>
 </p>
 
-## Phase 2 - SODOLA Managed Switch and Network Segmentation
+I added a BOSGAME mini PC and SODOLA managed switch to my home-lab environment and installed a type 1 Proxmox hypervisor. The hypervisor also acts as a network router with stateful firewall and NAT capabilities. So far I installed Windows Server 2025 Edition and Kali Linux. 
 
-I configured a SODOLA managed switch to organize physical network connectivity and implemented VLAN 20 as part of my Proxmox network configuration.
+My Proxmox host has direct connections to three separate subnets through virtual network bridges with the help of the SODOLA switch.
 
-<p align="center">
-  <img src="Screenshot 2026-12-26 191308.png" alt="VLAN 20 courtesy SODOLA Managed Switch" />
-</p>
-
-<p align="center">
-  <em>VLAN 20 courtesy SODOLA Managed Switch</em>
-</p>
-
-Within Proxmox, I configured separate Linux virtual bridges for the management, Windows Server and Kali Linux networks.
-
-| Bridge | Network | Interface Address |
-|---|---|---|
-| vmbr0 | Management network | 192.168.1.250/24 |
-| vmbr1 | Alpha6 domain network | 192.168.3.1/24 |
-| vmbr2 | Kali Linux cybersecurity network | 192.168.4.1/24 |
-
-The Kali network uses an internal virtual bridge without an assigned physical network adapter.
-
-Communication between network segments is controlled by Proxmox routing and firewall rules.
-
-### Proxmox Network Verification
-
-```bash
-ip -br -4 addr show
-ip route
-cat /etc/network/interfaces
-bridge vlan show
-```
-<p align="center">
-  <img src="image-1.png" alt="Proxmox network verification" />
-</p>
-
-## Phase 3 - Stateful Firewall and NAT Configuration
-
-After installing Proxmox, Kali Linux and Windows Server 2025, I configured a Linux stateful firewall using iptables and persistent firewall rule management.
-
-### Firewall Package Installation
-
-```bash
-apt update
-apt install iptables iptables-persistent netfilter-persistent
-```
-<p align="center">
-  <img src="image-3.png" alt="Firewall package installation" />
-</p>
-
-### Enable IPv4 Forwarding
-
-```bash
-sysctl -w net.ipv4.ip_forward=1
-```
-
-### Firewall Configuration Components
-
-- IPv4 packet forwarding
-- Linux virtual bridges
-- Stateful connection tracking
-- Authorized firewall exceptions
-- Private network traffic restrictions
-- NAT masquerading
-- Persistent firewall rules
-
-The Linux routing table determines the destination path of network traffic, while iptables determines whether forwarded traffic is permitted or denied.
-
-### Stateful Firewall Objectives
-
-- Authorize communication between the HP OmniBook and the Alpha6 domain controller.
-- Allow specifically authorized communication between server networks.
-- Permit established and related connections.
-- Restrict unauthorized access between private network segments.
-- Permit outbound internet connectivity for both server virtual machines.
-- Block remaining unauthorized forwarding traffic entering or leaving the server networks.
-
-<p align="center">
-  <img src="image-5.png" alt="IP route and iptables verification" />
-</p>
-
-<p align="center">
-  <em>IP route and iptables commands displaying destination addresses and accepted/blocked network traffic.</em>
-</p>
-
-### NAT Masquerading
-
-NAT masquerading allows both server virtual machines to access external networks through the outgoing Proxmox management interface.
-
-```bash
-iptables -t nat -A POSTROUTING \
--s 192.168.3.254/32 -o vmbr0 -j MASQUERADE
-
-iptables -t nat -A POSTROUTING \
--s 192.168.4.250/32 -o vmbr0 -j MASQUERADE
-```
-<p align="center">
-  <img src="image-4.png" alt="NAT masquerading verification" />
-</p>
-
-<p align="center">
-  <em>Security addition: 4.250 and 3.254 are hiding behind vmbr0 (192.168.1.0 network).</em>
-</p>
-
-When outbound traffic passes through vmbr0, NAT translates the source IPv4 addresses to the outgoing interface address of 192.168.1.250.
-
-### Save Firewall Configuration
-
-```bash
-netfilter-persistent save
-```
-
-### Firewall Verification
-
-```bash
-qm list
-ip route
-iptables -L FORWARD -n -v --line-numbers
-iptables -t nat -S
-systemctl is-enabled netfilter-persistent
-```
-
-
-
-## Phase 4 - Server Network Configuration
-
-Both server virtual machines were configured with static IPv4 addresses.
-
-| Network Setting | Windows Server 2025 | Kali Linux |
-|---|---|---|
-| VM ID | 101 | 100 |
-| Hostname | CMDCenter | Kali01 |
-| IPv4 Address | 192.168.3.254 | 192.168.4.250 |
-| Subnet Mask | 255.255.255.0 | 255.255.255.0 |
-| Default Gateway | 192.168.3.1 | 192.168.4.1 |
-| DNS Server | 192.168.3.254 | 1.1.1.1 |
-| Network Bridge | vmbr1 | vmbr2 |
-
-Windows Server 2025 provides DNS services for my Alpha6 Active Directory environment.
-
-### Windows Server Network Verification
-
-```powershell
-Get-NetIPConfiguration
-Get-NetRoute -AddressFamily IPv4
-Get-DnsClientServerAddress
-```
-
-<p align="center">
-  <img src="image-6.png" alt="Windows Server network verification" />
-</p>
-
-### Kali Linux Network Verification
-
-```bash
-nmcli connection show
-ip -br -4 addr show
-ip route
-```
-<p align="center">
-  <img src="image-7.png" alt="Kali Linux network verification" />
-</p>
-
-## Phase 5 - SSH Jump Host and Remote Desktop
-
-To maintain restricted direct access to the Kali network, I configured remote administration through the Proxmox SSH jump host.
-
-### Proxmox SSH Administration
-
-From my HP OmniBook:
-
-```powershell
-ssh root@192.168.1.250
-```
-
-### Kali Linux SSH Jump Host
-
-```powershell
-ssh -J root@192.168.1.250 david@192.168.4.250
-```
-
-This allows me to access Kali Linux through Proxmox without permitting unrestricted forwarding between the management and cybersecurity networks.
-
-### Remote Desktop Through SSH Tunneling
-
-I established SSH local port forwarding for both server virtual machines.
-
-```powershell
-ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 `
--L 127.0.0.1:13389:192.168.3.254:3389 `
--L 127.0.0.1:23389:192.168.4.250:3389 `
-root@192.168.1.250
-```
-
-| Server | Local RDP Address | Destination |
-|---|---|---|
-| Windows Server 2025 | 127.0.0.1:13389 | 192.168.3.254:3389 |
-| Kali Linux | 127.0.0.1:23389 | 192.168.4.250:3389 |
-
-With the SSH tunnel running, I opened a separate PowerShell window to establish Remote Desktop connections.
-
-### Windows Server Remote Desktop
-
-```powershell
-mstsc /v:127.0.0.1:13389
-```
-
-### Kali Linux Remote Desktop
-
-```powershell
-mstsc /v:127.0.0.1:23389
-```
-
-### SSH Tunnel Verification
-
-```powershell
-Test-NetConnection 127.0.0.1 -Port 13389
-Test-NetConnection 127.0.0.1 -Port 23389
-```
-<p align="center">
-  <img src="image-8.png" alt="SSH tunnel verification" />
-</p>
-
-## Phase 6 - Hyper-V Network Integration
-
-I integrated my Hyper-V Windows 11 Pro workstation with the Alpha6 domain using an internal virtual switch named AD-LAB-NAT and Windows Network Address Translation.
-
-### Hyper-V Host Configuration
-
-The AD-LAB-NAT network uses the 192.168.2.0/24 subnet.
-
-I configured the Hyper-V virtual network adapter with the gateway address of 192.168.2.1.
-
-```powershell
-New-NetIPAddress `
-    -InterfaceAlias "vEthernet (AD-LAB-NAT)" `
-    -IPAddress "192.168.2.1" `
-    -PrefixLength 24
-```
-
-The existing NAT configuration was named AD-LAB-NAT.
-
-### Hyper-V Network Verification
-
-```powershell
-Get-VMSwitch
-Get-NetNat
-Get-NetIPConfiguration
-```
-<p align="center">
-  <img src="image-9.png" alt="Hyper-V network verification" />
-</p>
-
-<p align="center">
-  <em>OmniBook AD-Lab-NAT for Hyper-V internet address information.</em>
-</p>
-
-### Virtual Machine Network Adapter
-
-I connected my Windows 11 Pro virtual machine to the AD-LAB-NAT virtual switch.
-
-```powershell
-Connect-VMNetworkAdapter `
-    -VMName "WIN11PRO#2" `
-    -SwitchName "AD-LAB-NAT"
-```
-
-### Virtual Network Adapter Verification
-
-```powershell
-Get-VMNetworkAdapter -VMName "WIN11PRO#2" |
-    Format-Table VMName,SwitchName,Status
-```
-<p align="center">
-  <img src="image-10.png" alt="Hyper-V virtual machine switch name" />
-</p>
-
-<p align="center">
-  <em>WIN11PRO#2 Hyper-V virtual machine switch name.</em>
-</p>
-
-## Phase 7 - Windows 11 Domain Workstation Configuration
-
-Inside my Windows 11 Pro Hyper-V virtual machine, I configured static IPv4 addressing and assigned the Alpha6 domain controller as the DNS server.
-
-| Network Setting | Configuration |
+| Interface / Subnet | Network Role |
 |---|---|
-| Computer Name | WIN11-ALPHA6-01 |
-| Virtual Switch | AD-LAB-NAT |
-| IPv4 Address | 192.168.2.52 |
-| Prefix Length | 24 |
-| Default Gateway | 192.168.2.1 |
-| DNS Server | 192.168.3.254 |
-| Domain | CMDCenter.Alpha6.net |
+| vmbr0 (192.168.1.0/24) | Management Network |
+| vmbr1 (192.168.3.0/24) | Alpha6 Domain Network |
+| vmbr2 (192.168.4.0/24) | Kali Linux Cybersecurity Network |
 
-### Static IPv4 Configuration
+I implemented stateful firewall rules using iptables to authorize communication between my HP OmniBook and the Alpha6 domain controller while maintaining network segmentation.
+Firewall rule configuration:
+- Rule 1: Allows authorized HP OmniBook traffic to the domain controller.
+- Rule 2: Permits specific communication between my servers.
+- Rule 3: Allows established and related connections.
+- Rules 4–10: Manage authorized and restricted forwarding traffic for Kali Linux.
+- Rules 11–13: Restrict new outbound connections from the Alpha6 network to private IP ranges.
+- Rules 14–15: Permit Windows Server outbound and established return traffic.
+- Rules 16–17: Block remaining unauthorized forwarding traffic entering or leaving vmbr1.
 
-```powershell
-New-NetIPAddress `
-    -InterfaceAlias "Ethernet" `
-    -IPAddress "192.168.2.52" `
-    -PrefixLength 24 `
-    -DefaultGateway "192.168.2.1"
-```
+When outbound traffic from the two virtual machines passes through vmbr0, NAT masquerading translates their source IP addresses to the outgoing network interface's IP address.
 
-### DNS Configuration
-
-```powershell
-Set-DnsClientServerAddress `
-    -InterfaceAlias "Ethernet" `
-    -ServerAddresses "192.168.3.254"
-
-Clear-DnsClientCache
-```
-<p align="center">
-  <img src="image-11.png" alt="Domain workstation network configuration" />
-</p>
-
-Hyper-V NAT translates outbound virtual workstation traffic through the HP OmniBook, which uses its persistent static route to reach the Alpha6 domain controller through Proxmox.
-
-## Phase 8 - Network and Domain Connectivity Verification
-
-### Active Directory TCP Port Verification
-
-```powershell
-$Ports = 53,88,135,389,445,464,3268
-
-foreach ($Port in $Ports) {
-    [PSCustomObject]@{
-        Port = $Port
-        Reachable = Test-NetConnection `
-            -ComputerName 192.168.3.254 `
-            -Port $Port `
-            -InformationLevel Quiet
-    }
-}
-```
-
-### DNS Service Record Verification
-
-```powershell
-Resolve-DnsName "_ldap._tcp.dc._msdcs.CMDCenter.Alpha6.net" `
-    -Type SRV
-```
-
-### Domain Controller Discovery
-
-```powershell
-nltest /dsgetdc:CMDCenter.Alpha6.net /force
-```
-
-### Domain Membership and Authentication
-
-```powershell
-Get-CimInstance Win32_ComputerSystem |
-    Format-List Name,Domain,PartOfDomain
-
-Test-ComputerSecureChannel -Verbose
-
-Test-Path "\\CMDCenter.Alpha6.net\SYSVOL"
-
-whoami
-
-gpresult /r
-```
-
-I successfully validated network communication, DNS resolution, domain membership and user authentication between my Hyper-V Windows 11 workstation and my Proxmox-hosted Windows Server 2025 domain controller.
+Finally, I successfully validated Active Directory domain authentication from my Hyper-V Windows 11 workstation to my Proxmox-hosted Windows Server 2025 domain controller.
 
 <p align="center">
-  <img width="691" height="987" alt="Windows 11 Domain Validation" src="https://github.com/user-attachments/assets/59c6c698-33b2-4d03-b79b-07045f809657" />
+  <img width="691" height="987" alt="Windows 11 Domain Validation"
+  src="https://github.com/user-attachments/assets/59c6c698-33b2-4d03-b79b-07045f809657" />
 </p>
 
 <p align="center">
-  <em>PowerShell validation of Alpha6 domain membership, SYSVOL connectivity and security group membership.</em>
+  <em>PowerShell verification confirming `WIN11-ALPHA6-01`
+domain membership in `CMDCenter.Alpha6.net`,
+SYSVOL connectivity, and IT Users security group membership.</em>
 </p>
 
-## Skills Demonstrated
+This project continues to strengthen my hands-on experience in virtualization, network administration, cybersecurity, and enterprise IT infrastructure.
 
-- IPv4 addressing and subnetting
-- Static and persistent routing
-- Managed switch administration
-- VLAN configuration
-- Network segmentation
-- Linux virtual bridge configuration
-- Proxmox infrastructure administration
-- Hyper-V virtual networking
-- Stateful firewall administration
-- iptables and connection tracking
-- Network Address Translation
-- SSH jump host configuration
-- SSH local port forwarding
-- Remote Desktop administration
-- Active Directory connectivity
-- DNS troubleshooting
-- PowerShell and Linux administration
-- Infrastructure verification
-- Technical documentation
+### Help Desk and Technical Support
 
-## Future Improvements
+- Employee onboarding
+- Network connectivity troubleshooting
+- Mapped network drive troubleshooting
+- Windows performance troubleshooting
+- Malware and adware remediation
+- Software installation and deployment
+- Incident documentation and ticket management
 
-- Verify end-to-end VLAN configuration
-- Review and optimize firewall rules
-- Implement centralized network monitoring
-- Configure firewall logging
-- Validate IPv6 network security
-- Perform firewall backup and recovery testing
-- Implement dedicated non-root SSH administrative accounts
+### Cybersecurity and Certificate Management
+
+- Active Directory Certificate Services
+- Internal Certificate Authority configuration
+- SSL/TLS certificate implementation
+- Trusted root certificate deployment
+- Secure application and email communication
+
+### Endpoint Management
+
+- Centralized endpoint administration
+- Software deployment
+- Patch management
+- Microsoft 365 deployment
+- Endpoint connectivity troubleshooting
+
+### Virtualization and Infrastructure Development
+
+- Hyper-V virtual environments
+- Proxmox VE infrastructure
+- Virtual machine provisioning
+- Windows and Linux environments
+- Virtual networking
+
+## Troubleshooting Methodology
+
+Technical support scenarios follow the CompTIA troubleshooting methodology:
+
+1. Identify the problem.
+2. Establish a theory of probable cause.
+3. Test the theory to determine the cause.
+4. Establish a plan of action and implement the solution.
+5. Verify full system functionality and implement preventive measures.
+6. Document findings, actions, and outcomes.
+
+## Project Status
+
+**Active Development**
+
+This lab is continuously expanding to incorporate additional enterprise technologies, security practices, infrastructure improvements, and technical support scenarios.
+
+## Career Objectives
+
+Seeking opportunities in:
+
+- IT Help Desk
+- Technical Support
+- Desktop Support
+- IT Infrastructure Support
+- Junior System Administration
+- Network Support
+
+## Connect With Me
+
+- **LinkedIn:** [linkedin.com/in/dawid-siuba-it](https://www.linkedin.com/in/dawid-siuba-it)
+- **GitHub:** [github.com/dasiuba](https://github.com/dasiuba)
 
 ---
 
-[Return to Alpha6 Help Desk Lab](../../README.md)
+*Building practical IT skills through hands-on experience, continuous learning, documentation, and real-world problem-solving.*
