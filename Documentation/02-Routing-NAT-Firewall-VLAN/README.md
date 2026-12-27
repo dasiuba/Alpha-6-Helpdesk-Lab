@@ -62,7 +62,7 @@ Find-NetRoute -RemoteIPAddress 192.168.3.254
 I configured a SODOLA managed switch to organize physical network connectivity and implemented VLAN 20 as part of my Proxmox network configuration.
 
 <p align="center">
-  <img src="../Screenshot 2026-12-26 191308.png" alt="VLAN 20 courtesy SODOLA Managed Switch" />
+  <img src="./Screenshot 2026-12-26 191308.png" alt="VLAN 20 courtesy SODOLA Managed Switch" />
 </p>
 
 <p align="center">
@@ -90,7 +90,7 @@ cat /etc/network/interfaces
 bridge vlan show
 ```
 <p align="center">
-  <img src="../image-1.png" alt="Proxmox network verification" />
+  <img src="./image-1.png" alt="Proxmox network verification" />
 </p>
 
 ## Phase 3 - Stateful Firewall and NAT Configuration
@@ -104,7 +104,7 @@ apt update
 apt install iptables iptables-persistent netfilter-persistent
 ```
 <p align="center">
-  <img src="../image-3.png" alt="Firewall package installation" />
+  <img src="./image-3.png" alt="Firewall package installation" />
 </p>
 
 ### Enable IPv4 Forwarding
@@ -135,7 +135,7 @@ The Linux routing table determines the destination path of network traffic, whil
 - Block remaining unauthorized forwarding traffic entering or leaving the server networks.
 
 <p align="center">
-  <img src="../image-5.png" alt="IP route and iptables verification" />
+  <img src="./image-5.png" alt="IP route and iptables verification" />
 </p>
 
 <p align="center">
@@ -154,7 +154,7 @@ iptables -t nat -A POSTROUTING \
 -s 192.168.4.250/32 -o vmbr0 -j MASQUERADE
 ```
 <p align="center">
-  <img src="../image-4.png" alt="NAT masquerading verification" />
+  <img src="./image-4.png" alt="NAT masquerading verification" />
 </p>
 
 <p align="center">
@@ -206,7 +206,7 @@ Get-DnsClientServerAddress
 ```
 
 <p align="center">
-  <img src="../image-6.png" alt="Windows Server network verification" />
+  <img src="./image-6.png" alt="Windows Server network verification" />
 </p>
 
 ### Kali Linux Network Verification
@@ -217,7 +217,7 @@ ip -br -4 addr show
 ip route
 ```
 <p align="center">
-  <img src="../image-7.png" alt="Kali Linux network verification" />
+  <img src="./image-7.png" alt="Kali Linux network verification" />
 </p>
 
 ## Phase 5 - SSH Jump Host and Remote Desktop
@@ -277,7 +277,7 @@ Test-NetConnection 127.0.0.1 -Port 13389
 Test-NetConnection 127.0.0.1 -Port 23389
 ```
 <p align="center">
-  <img src="../image-8.png" alt="SSH tunnel verification" />
+  <img src="./image-8.png" alt="SSH tunnel verification" />
 </p>
 
 ## Phase 6 - Hyper-V Network Integration
@@ -307,7 +307,7 @@ Get-NetNat
 Get-NetIPConfiguration
 ```
 <p align="center">
-  <img src="../image-9.png" alt="Hyper-V network verification" />
+  <img src="./image-9.png" alt="Hyper-V network verification" />
 </p>
 
 <p align="center">
@@ -331,7 +331,7 @@ Get-VMNetworkAdapter -VMName "WIN11PRO#2" |
     Format-Table VMName,SwitchName,Status
 ```
 <p align="center">
-  <img src="../image-10.png" alt="Hyper-V virtual machine switch name" />
+  <img src="./image-10.png" alt="Hyper-V virtual machine switch name" />
 </p>
 
 <p align="center">
@@ -372,7 +372,7 @@ Set-DnsClientServerAddress `
 Clear-DnsClientCache
 ```
 <p align="center">
-  <img src="../image-11.png" alt="Domain workstation network configuration" />
+  <img src="./image-11.png" alt="Domain workstation network configuration" />
 </p>
 
 Hyper-V NAT translates outbound virtual workstation traffic through the HP OmniBook, which uses its persistent static route to reach the Alpha6 domain controller through Proxmox.
