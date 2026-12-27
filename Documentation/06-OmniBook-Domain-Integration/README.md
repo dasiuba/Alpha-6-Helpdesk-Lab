@@ -6,6 +6,12 @@ I integrated my HP OmniBook management workstation into my new Alpha6 Active Dir
 
 The project involved configuring persistent network routing, stateful firewall exceptions, DNS resolution, domain authentication and local Hyper-V management permissions.
 
+<p align="center">
+<img width="1536" height="1024" alt="Designer (1)" src="https://github.com/user-attachments/assets/78f9eca6-9b03-4f9a-bbb3-659020654827" />
+</p>
+
+> Configuration commands document the completed lab deployment. Verification commands can be used to inspect the current state; do not repeat configuration changes on an already operational system.
+
 ## Project Information
 
 | Record | Details |
@@ -66,8 +72,13 @@ Find-NetRoute -RemoteIPAddress 192.168.3.254
 tracert -d 192.168.3.254
 ```
 
-<img width="1138" height="436" alt="image" src="https://github.com/user-attachments/assets/428052cf-652b-4f80-ba54-0b1c5502f254" />
-Powershell illistration displaying the output of the "route print -4" and "tracert -d 192.168.3.254 tracing the route from 192.168.1.197 --> 192.168.1.250 --> 192.168.3.254 over to the 3.0 network.
+<p align="center">
+  <img width="1138" height="436" alt="Windows routing and traceroute verification" src="https://github.com/user-attachments/assets/428052cf-652b-4f80-ba54-0b1c5502f254" />
+</p>
+
+<p align="center">
+  <em>PowerShell verification of the persistent IPv4 route and traceroute from the OmniBook through Proxmox to the Alpha6 domain controller.</em>
+</p>
 
 ## Phase 3 - Proxmox Firewall Configuration
 
@@ -95,8 +106,13 @@ systemctl is-enabled netfilter-persistent
 
 The existing established and related connection rule permitted return traffic from the domain controller.
 
-<img width="1164" height="461" alt="image" src="https://github.com/user-attachments/assets/cdf8ecb1-2321-4732-ad74-c3fa561afb18" />
-Added a new rule in the Proxmox Stateful firewall configuration from the 1.0 subnet management pc to the 3.0 subnet Windows Server.
+<p align="center">
+  <img width="1164" height="461" alt="Proxmox firewall rule verification" src="https://github.com/user-attachments/assets/cdf8ecb1-2321-4732-ad74-c3fa561afb18" />
+</p>
+
+<p align="center">
+  <em>Stateful forwarding exception permitting the authorized OmniBook to communicate with Windows Server on the Alpha6 subnet. The rule is scoped by host addresses and interfaces, not by individual service ports.</em>
+</p>
 
 ## Phase 4 - Active Directory Network Connectivity
 
@@ -129,8 +145,13 @@ foreach ($Port in $Ports) {
 | 3268 | Global Catalog | Successful |
 | 3389 | Remote Desktop | Successful |
 
-<!-- <img width="781" height="561" alt="image" src="https://github.com/user-attachments/assets/37dbabc4-684a-45c9-b721-4c1e033e783c" />
-Active Directory Traffic ports are enabled. 
+<p align="center">
+  <img width="781" height="561" alt="Active Directory TCP connectivity tests" src="https://github.com/user-attachments/assets/37dbabc4-684a-45c9-b721-4c1e033e783c" />
+</p>
+
+<p align="center">
+  <em>Successful TCP connectivity tests to the domain controller, including DNS, Kerberos, LDAP, SMB and Remote Desktop.</em>
+</p>
 
 ## Phase 5 - DNS Configuration and Troubleshooting
 
@@ -185,8 +206,6 @@ nltest /dsgetdc:CMDCenter.Alpha6.net /force
 
 The domain controller was successfully discovered after resolving the DNS configuration issue.
 
-<!-- Insert DNS and domain controller discovery screenshot -->
-
 ## Phase 6 - Active Directory Domain Join
 
 Before joining the domain, I verified time synchronization with the domain controller.
@@ -194,6 +213,14 @@ Before joining the domain, I verified time synchronization with the domain contr
 ```powershell
 w32tm /stripchart /computer:192.168.3.254 /samples:5 /dataonly
 ```
+
+<p align="center">
+  <img width="1810" height="1064" alt="Domain discovery DNS and time verification" src="https://github.com/user-attachments/assets/b976cb1a-7283-460b-8c91-6e7eb1c0a59d" />
+</p>
+
+<p align="center">
+  <em>DNS A and SRV record resolution, successful domain controller discovery and pre-join time verification.</em>
+</p>
 
 I then joined my OmniBook to the Alpha6 Active Directory domain using authorized domain credentials.
 
@@ -236,9 +263,12 @@ Test-Path "\\CMDCenter.Alpha6.net\SYSVOL"
 
 From CMDCenter, I verified that my physical OmniBook was registered as an Active Directory computer object.
 
+```powershell
+Get-ADComputer -Filter * |
+    Format-Table Name,DNSHostName,Enabled
+```
 
-<img width="1810" height="1064" alt="image" src="https://github.com/user-attachments/assets/b976cb1a-7283-460b-8c91-6e7eb1c0a59d" />
-OmniBook PC(David) DNS A and Service Record Resolution. nltest Domain connection came back successful along with time synchronization.
+<!-- Optional: insert Active Directory computer inventory screenshot -->
 
 ## Phase 8 - Restore Hyper-V Administration
 
@@ -274,8 +304,13 @@ Get-Volume -DriveLetter S
 
 My existing Alpha5 virtual machines remained available through Hyper-V, with virtual storage located on my external SSK SSD.
 
-<img width="1337" height="805" alt="image" src="https://github.com/user-attachments/assets/b5c459df-84cb-4127-b45e-fccd123d60b1" />
+<p align="center">
+  <img width="1337" height="805" alt="Hyper-V administration verification" src="https://github.com/user-attachments/assets/b5c459df-84cb-4127-b45e-fccd123d60b1" />
+</p>
 
+<p align="center">
+  <em>Verification of continued access to the existing Hyper-V lab after joining the Alpha6 domain.</em>
+</p>
 
 ## Phase 9 - Group Policy Verification
 
@@ -284,8 +319,14 @@ I verified domain user settings, applied Group Policy Objects and security group
 ```powershell
 gpresult /r /scope user
 ```
-<img width="883" height="942" alt="image" src="https://github.com/user-attachments/assets/b3f0db8c-9d3f-418e-b678-5402ccec3082" />
-User Configuration Policies
+
+<p align="center">
+  <img width="883" height="942" alt="User Group Policy results" src="https://github.com/user-attachments/assets/b3f0db8c-9d3f-418e-b678-5402ccec3082" />
+</p>
+
+<p align="center">
+  <em>User-side Group Policy results and security group membership.</em>
+</p>
 
 For computer configuration policies, from elevated PowerShell:
 
@@ -295,8 +336,13 @@ gpresult /r /scope computer
 
 Custom Group Policy Objects and RSAT deployment are documented separately.
 
-<img width="850" height="698" alt="image" src="https://github.com/user-attachments/assets/383b608f-998b-4eea-99b2-73856702711c" />
-Computer Configuration Policies
+<p align="center">
+  <img width="850" height="698" alt="Computer Group Policy results" src="https://github.com/user-attachments/assets/383b608f-998b-4eea-99b2-73856702711c" />
+</p>
+
+<p align="center">
+  <em>Computer-side Group Policy results from an elevated PowerShell session.</em>
+</p>
 
 ## Skills Demonstrated
 
