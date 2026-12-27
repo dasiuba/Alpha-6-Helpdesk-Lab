@@ -130,7 +130,7 @@ foreach ($Port in $Ports) {
 | 3389 | Remote Desktop | Successful |
 
 <!-- <img width="781" height="561" alt="image" src="https://github.com/user-attachments/assets/37dbabc4-684a-45c9-b721-4c1e033e783c" />
-Active Directory Traffic ports are enabled. -->
+Active Directory Traffic ports are enabled. 
 
 ## Phase 5 - DNS Configuration and Troubleshooting
 
@@ -232,18 +232,13 @@ Test-Path "\\CMDCenter.Alpha6.net\SYSVOL"
 | Secure Channel | Healthy |
 | SYSVOL Connectivity | Successful |
 
-<!-- Insert domain authentication screenshot -->
-
 ## Phase 7 - Active Directory Computer Verification
 
 From CMDCenter, I verified that my physical OmniBook was registered as an Active Directory computer object.
 
-```powershell
-Get-ADComputer -Filter * |
-    Format-Table Name,DNSHostName,Enabled
-```
 
-<!-- Insert Active Directory computer inventory screenshot -->
+<img width="1810" height="1064" alt="image" src="https://github.com/user-attachments/assets/b976cb1a-7283-460b-8c91-6e7eb1c0a59d" />
+OmniBook PC(David) DNS A and Service Record Resolution. nltest Domain connection came back successful along with time synchronization.
 
 ## Phase 8 - Restore Hyper-V Administration
 
@@ -279,7 +274,8 @@ Get-Volume -DriveLetter S
 
 My existing Alpha5 virtual machines remained available through Hyper-V, with virtual storage located on my external SSK SSD.
 
-<!-- Insert Hyper-V Manager screenshot -->
+<img width="1337" height="805" alt="image" src="https://github.com/user-attachments/assets/b5c459df-84cb-4127-b45e-fccd123d60b1" />
+
 
 ## Phase 9 - Group Policy Verification
 
@@ -288,6 +284,8 @@ I verified domain user settings, applied Group Policy Objects and security group
 ```powershell
 gpresult /r /scope user
 ```
+<img width="883" height="942" alt="image" src="https://github.com/user-attachments/assets/b3f0db8c-9d3f-418e-b678-5402ccec3082" />
+User Configuration Policies
 
 For computer configuration policies, from elevated PowerShell:
 
@@ -297,7 +295,8 @@ gpresult /r /scope computer
 
 Custom Group Policy Objects and RSAT deployment are documented separately.
 
-<!-- Insert Group Policy verification screenshot -->
+<img width="850" height="698" alt="image" src="https://github.com/user-attachments/assets/383b608f-998b-4eea-99b2-73856702711c" />
+Computer Configuration Policies
 
 ## Skills Demonstrated
 
