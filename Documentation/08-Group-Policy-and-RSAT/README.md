@@ -27,10 +27,20 @@ Rather than importing Group Policy Objects from my previous Alpha5 environment, 
 | User Privacy GPO | User | Configure user privacy preferences |
 | Windows 11 - RSAT Deployment | Computer | Automated RSAT installation |
 | RSAT Desktop Shortcuts | User | Administrative tool shortcuts |
-| UAC Security Configuration | Computer | Control administrative elevation |
+| UAC Security Settings | Computer | Control administrative elevation |
 
-<img width="1918" height="1199" alt="image" src="https://github.com/user-attachments/assets/ed5cf72e-a6ca-4e62-90e0-1af2ff87a6d0" />
-Group Policy Screenshot
+<details>
+<summary><strong>View Group Policy Management Console</strong></summary>
+
+<p align="center">
+  <img width="1918" height="1199" alt="Alpha6 Group Policy Management Console" src="https://github.com/user-attachments/assets/ed5cf72e-a6ca-4e62-90e0-1af2ff87a6d0" />
+</p>
+
+<p align="center">
+  <em>Centralized Group Policy administration within the Alpha6 Active Directory domain.</em>
+</p>
+
+</details>
 
 ## Phase 1 - Remote Desktop Access
 
@@ -73,8 +83,18 @@ gpresult /r /scope computer |
     Select-String "Applied Group Policy Objects" -Context 0,8
 ```
 
-<img width="1916" height="1138" alt="image" src="https://github.com/user-attachments/assets/acc85789-d080-400a-a449-0bf6edeee504" />
-Remote Desktop GPO
+<details>
+<summary><strong>View Remote Desktop Access GPO</strong></summary>
+
+<p align="center">
+  <img width="1916" height="1138" alt="Remote Desktop Access Group Policy configuration" src="https://github.com/user-attachments/assets/acc85789-d080-400a-a449-0bf6edeee504" />
+</p>
+
+<p align="center">
+  <em>Computer configuration Group Policy for authorized Remote Desktop Users group membership.</em>
+</p>
+
+</details>
 
 ## Phase 2 - Computer Privacy and Telemetry
 
@@ -134,8 +154,18 @@ Get-ItemProperty `
 | PublishUserActivities | 0 |
 | UploadUserActivities | 0 |
 
-<img width="1918" height="1199" alt="image" src="https://github.com/user-attachments/assets/5b4e975b-96df-4ed7-85b2-893ad5506daf" />
-User Privacy GPO 
+<details>
+<summary><strong>View Computer Privacy and Telemetry Policy Evidence</strong></summary>
+
+<p align="center">
+  <img width="1918" height="1199" alt="Windows privacy Group Policy settings" src="https://github.com/user-attachments/assets/5b4e975b-96df-4ed7-85b2-893ad5506daf" />
+</p>
+
+<p align="center">
+  <em>Windows privacy policy configuration within Group Policy Management.</em>
+</p>
+
+</details>
 
 ## Phase 3 - User Privacy GPO
 
@@ -166,8 +196,19 @@ gpresult /r /scope user |
 
 The User Privacy GPO appeared in the applied Group Policy Objects list.
 
-<img width="1916" height="1199" alt="image" src="https://github.com/user-attachments/assets/73bfc2bb-52d4-487e-99a2-1ece5184418f" />
-User Privacy Screenshot
+<details>
+<summary><strong>View User Privacy GPO</strong></summary>
+
+<p align="center">
+  <img width="1916" height="1199" alt="User Privacy Group Policy" src="https://github.com/user-attachments/assets/73bfc2bb-52d4-487e-99a2-1ece5184418f" />
+</p>
+
+<p align="center">
+  <em>User-level privacy policy configuration for the Alpha6 domain environment.</em>
+</p>
+
+</details>
+
 ## Phase 4 - Automated RSAT Deployment
 
 I deployed Remote Server Administration Tools using a PowerShell startup script assigned through Group Policy.
@@ -277,11 +318,18 @@ Get-Content "C:\ProgramData\Alpha6\Logs\RSAT-Installation.log"
 
 The PowerShell transcript confirmed execution under the SYSTEM account on WIN11-ALPHA6-01.
 
-<img width="1913" height="1194" alt="image" src="https://github.com/user-attachments/assets/724c4308-c8c7-4a60-9efd-78d352c9f4e5" />
-RSAT Deployment Shortcut GPO filtered securely only to user dsiuba
+<details>
+<summary><strong>View RSAT Administration Tools</strong></summary>
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/889c4253-c6e3-45d8-aceb-49f7ba503820" />
-Running Active Directory Users and Computers along with Group Policy Management using a Administrator Account on a Domain Computer.
+<p align="center">
+  <img width="1919" height="1079" alt="RSAT Active Directory administration tools" src="https://github.com/user-attachments/assets/889c4253-c6e3-45d8-aceb-49f7ba503820" />
+</p>
+
+<p align="center">
+  <em>Active Directory Users and Computers and Group Policy Management running under an authorized administrator account on a domain-joined workstation.</em>
+</p>
+
+</details>
 
 ## Phase 5 - Group Policy Security Filtering and Delegation
 
@@ -316,8 +364,18 @@ Get-ADGroupMember "RSAT Admin Workstation" |
     Format-Table Name,SamAccountName,ObjectClass
 ```
 
-<img width="1542" height="371" alt="image" src="https://github.com/user-attachments/assets/e6724b03-3db2-4752-a1fe-ef55ebf7be1b" />
-Permissions 
+<details>
+<summary><strong>View Group Policy Permissions and Delegation</strong></summary>
+
+<p align="center">
+  <img width="1542" height="371" alt="Group Policy delegation and permissions" src="https://github.com/user-attachments/assets/e6724b03-3db2-4752-a1fe-ef55ebf7be1b" />
+</p>
+
+<p align="center">
+  <em>Group Policy security filtering and delegated permissions for authorized users and computers.</em>
+</p>
+
+</details>
 
 ## Phase 6 - Remote Server Manager Administration
 
@@ -374,8 +432,18 @@ Remove-CimSession $Session
 
 The WinRM connectivity and Kerberos authentication tests succeeded. An administrator CIM query successfully retrieved Windows Server 2025 operating system information.
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/14173d1d-32c6-4f79-9049-0ae29439f39d" />
+<details>
+<summary><strong>View Remote Server Manager Administration</strong></summary>
 
+<p align="center">
+  <img width="1919" height="1079" alt="Remote Windows Server management" src="https://github.com/user-attachments/assets/14173d1d-32c6-4f79-9049-0ae29439f39d" />
+</p>
+
+<p align="center">
+  <em>Remote administration of the Alpha6 Windows Server 2025 environment using RSAT.</em>
+</p>
+
+</details>
 
 ## Phase 7 - WMI and Server Manager Troubleshooting
 
@@ -428,12 +496,24 @@ The initial standard-user CIM query returned Access Denied despite successful Wi
 
 Complete standard-user Server Manager data retrieval remained a follow-up validation task.
 
-<img width="867" height="473" alt="image" src="https://github.com/user-attachments/assets/64c902be-9d4a-4640-9143-07d144e78499" />
+<details>
+<summary><strong>View WMI and Server Manager Troubleshooting Evidence</strong></summary>
 
+<p align="center">
+  <img width="867" height="473" alt="WMI and Server Manager troubleshooting" src="https://github.com/user-attachments/assets/64c902be-9d4a-4640-9143-07d144e78499" />
+</p>
+
+<p align="center">
+  <em>Investigation of remote administration and authorization-related errors.</em>
+</p>
+
+</details>
 
 ## Phase 8 - RSAT Desktop Shortcuts
 
 I created a user configuration GPO to deploy desktop shortcuts for administrative management tools.
+
+The GPO was linked to the IT organizational unit and security-filtered to my authorized domain account.
 
 ### Group Policy Configuration
 
@@ -472,8 +552,26 @@ Get-ChildItem ([Environment]::GetFolderPath("Desktop")) `
     Select-Object Name
 ```
 
-<img width="1918" height="1199" alt="image" src="https://github.com/user-attachments/assets/cab0f96d-f504-4c79-ae9f-10fbbff85705" />
-RSAT Shortcuts created and linked to the IT OU with Security Filtering for DSiuba account.
+<details>
+<summary><strong>View RSAT Desktop Shortcut Configuration</strong></summary>
+
+<p align="center">
+  <img width="1913" height="1194" alt="RSAT desktop shortcut security filtering" src="https://github.com/user-attachments/assets/724c4308-c8c7-4a60-9efd-78d352c9f4e5" />
+</p>
+
+<p align="center">
+  <em>Security filtering of the RSAT Desktop Shortcuts user configuration GPO to the authorized DSiuba account.</em>
+</p>
+
+<p align="center">
+  <img width="1918" height="1199" alt="RSAT Group Policy Preferences desktop shortcuts" src="https://github.com/user-attachments/assets/cab0f96d-f504-4c79-ae9f-10fbbff85705" />
+</p>
+
+<p align="center">
+  <em>RSAT administrative shortcuts configured through Group Policy Preferences and linked to the IT organizational unit.</em>
+</p>
+
+</details>
 
 ## Phase 9 - User Account Control Configuration
 
@@ -510,6 +608,8 @@ From the new PowerShell window:
     [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
     [Security.Principal.WindowsBuiltInRole]::Administrator)
 ```
+
+This verifies whether the current PowerShell process is running with administrative privileges.
 
 ## Phase 10 - Group Policy Troubleshooting
 
@@ -562,7 +662,6 @@ I investigated local versus domain administrator authentication, group membershi
 
 Administrative access was subsequently restored in my lab. Further testing is required to establish the minimum permissions needed without relying on Domain Admins membership.
 
-
 ## Phase 11 - Group Policy Backup and Documentation
 
 The following commands provide a method for creating independent GPO backups and configuration reports.
@@ -597,6 +696,16 @@ gpresult /r /scope computer
 
 gpresult /r /scope user
 ```
+
+### HTML Group Policy Reports
+
+```powershell
+gpresult /scope computer /h "$env:USERPROFILE\Desktop\Computer-GPO.html" /f
+
+gpresult /scope user /h "$env:USERPROFILE\Desktop\User-GPO.html" /f
+```
+
+These reports provide detailed evidence of applied policies and the resultant set of policy settings for the computer and user.
 
 A separate Group Policy backup provides recovery options before future configuration changes.
 
