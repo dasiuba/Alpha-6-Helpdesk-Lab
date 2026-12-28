@@ -73,7 +73,8 @@ My Proxmox host connects three separate subnets using Linux virtual bridges, a m
 #### Proxmox Type 1 Virtual Environment
 
 <p align="center">
-  <img src="Documentation/02-Routing-NAT-Firewall-VLAN/proxmox%20routing%20and%20NAT.png" alt="Proxmox Routing and NAT Diagram" width="850" />
+   <img width="885" height="509" alt="proxmox routing and NAT" src="https://github.com/user-attachments/assets/6da5238d-8233-4004-ab19-110825a0aa4b" />
+
 </p>
 
 <p align="center">
