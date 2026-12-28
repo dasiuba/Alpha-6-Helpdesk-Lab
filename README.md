@@ -26,6 +26,8 @@ My Proxmox host connects three separate subnets using Linux virtual bridges, a m
 
 ## Project Documentation
 
+## Project Documentation
+
 - [01 - Proxmox VE Installation and Configuration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/01-Proxmox-Installation/README.md)
 - [02 - Routing, NAT, Firewall and VLAN Configuration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/02-Routing-NAT-Firewall-VLAN/README.md)
 - [03 - Kali Linux Installation and Configuration](https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/03-Kali-Linux/README.md)
@@ -184,7 +186,9 @@ Seeking opportunities in:
 ## Connect With Me
 
 - **LinkedIn:** [linkedin.com/in/dawid-siuba-it](https://www.linkedin.com/in/dawid-siuba-it)
-- **GitHub:** [github.com/dasiuba](https://github.com/dasiuba)
+
+
+[def]: https://github.com/dasiuba/Alpha-6-Helpdesk-Lab/blob/Documentation/Documentation/02-Routing-NAT-Firewall-VLAN/README.md- **GitHub:** [github.com/dasiuba](https://github.com/dasiuba)
 
 ---
 
