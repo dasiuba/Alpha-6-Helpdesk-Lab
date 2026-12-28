@@ -13,7 +13,7 @@ The Alpha6 Help Desk Lab is a simulated enterprise IT environment designed to de
 ## Network Architecture
 
 <p align="center">
-  <img src="Home-LabDiagram.png" alt="Alpha6 Home Lab Network Architecture" width="850" />
+<img width="1536" height="1024" alt="Designer (3)" src="https://github.com/user-attachments/assets/6b13add1-c45e-4edc-8576-020761552e00" />
 </p>
 
 <p align="center">
