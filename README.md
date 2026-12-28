@@ -1,4 +1,5 @@
 # Alpha-6-Helpdesk-Lab
+
 Enterprise-style IT home lab showcasing hands-on experience in IT support, system administration, networking, cybersecurity, virtualization, Active Directory, Windows Server, Linux, endpoint management, and real-world help desk troubleshooting scenarios.
 
 ## Professional Introduction
@@ -10,10 +11,11 @@ This portfolio demonstrates my hands-on technical experience, problem-solving ab
 ## Project Overview
 
 The Alpha6 Help Desk Lab is a simulated enterprise IT environment designed to develop practical skills through real-world technical support scenarios, infrastructure administration, security implementation, and troubleshooting.
+
 ## Network Architecture
 
 <p align="center">
-<img width="1536" height="1024" alt="Designer (3)" src="https://github.com/user-attachments/assets/6b13add1-c45e-4edc-8576-020761552e00" />
+  <img width="1536" height="1024" alt="Alpha6 Home Lab Network Architecture" src="https://github.com/user-attachments/assets/6b13add1-c45e-4edc-8576-020761552e00" />
 </p>
 
 <p align="center">
@@ -70,10 +72,11 @@ My Proxmox host connects three separate subnets using Linux virtual bridges, a m
 - DNS and DHCP configuration
 - Group Policy management
 - Network file shares and permissions
+
 #### Proxmox Type 1 Virtual Environment
 
 <p align="center">
-  <img src="proxmox%20routing%20and%20NAT.png" alt="Proxmox Routing and NAT Diagram" width="850" />
+  <img width="885" height="509" alt="Proxmox Routing and NAT Diagram" src="https://github.com/user-attachments/assets/6da5238d-8233-4004-ab19-110825a0aa4b" />
 </p>
 
 <p align="center">
@@ -91,28 +94,27 @@ My Proxmox host has direct connections to three separate subnets through virtual
 | vmbr2 (192.168.4.0/24) | Kali Linux Cybersecurity Network |
 
 I implemented stateful firewall rules using iptables to authorize communication between my HP OmniBook and the Alpha6 domain controller while maintaining network segmentation.
-Firewall rule configuration:
-- Rule 1: Allows authorized HP OmniBook traffic to the domain controller.
-- Rule 2: Permits specific communication between my servers.
-- Rule 3: Allows established and related connections.
-- Rules 4–10: Manage authorized and restricted forwarding traffic for Kali Linux.
-- Rules 11–13: Restrict new outbound connections from the Alpha6 network to private IP ranges.
-- Rules 14–15: Permit Windows Server outbound and established return traffic.
-- Rules 16–17: Block remaining unauthorized forwarding traffic entering or leaving vmbr1.
+
+Firewall configuration:
+
+- Allows authorized HP OmniBook traffic to the domain controller.
+- Permits specific communication between my servers.
+- Allows established and related connections.
+- Restricts unauthorized forwarding traffic for Kali Linux.
+- Restricts new outbound connections from the Alpha6 network to private IP ranges.
+- Permits internet connectivity for Windows Server and Kali Linux.
+- Blocks remaining unauthorized forwarding traffic entering or leaving the isolated network segments.
 
 When outbound traffic from the two virtual machines passes through vmbr0, NAT masquerading translates their source IP addresses to the outgoing network interface's IP address.
 
 Finally, I successfully validated Active Directory domain authentication from my Hyper-V Windows 11 workstation to my Proxmox-hosted Windows Server 2025 domain controller.
 
 <p align="center">
-  <img width="691" height="987" alt="Windows 11 Domain Validation"
-  src="https://github.com/user-attachments/assets/59c6c698-33b2-4d03-b79b-07045f809657" />
+  <img width="691" height="987" alt="Windows 11 Domain Validation" src="https://github.com/user-attachments/assets/59c6c698-33b2-4d03-b79b-07045f809657" />
 </p>
 
 <p align="center">
-  <em>PowerShell verification confirming `WIN11-ALPHA6-01`
-domain membership in `CMDCenter.Alpha6.net`,
-SYSVOL connectivity, and IT Users security group membership.</em>
+  <em>PowerShell verification confirming WIN11-ALPHA6-01 domain membership in CMDCenter.Alpha6.net, SYSVOL connectivity, and IT Users security group membership.</em>
 </p>
 
 This project continues to strengthen my hands-on experience in virtualization, network administration, cybersecurity, and enterprise IT infrastructure.
