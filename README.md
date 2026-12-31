@@ -110,13 +110,11 @@ When outbound traffic from the two virtual machines passes through vmbr0, NAT ma
 Finally, I successfully validated Active Directory domain authentication from my Hyper-V Windows 11 workstation to my Proxmox-hosted Windows Server 2025 domain controller.
 
 <p align="center">
-  <img width="691" height="987" alt="Windows 11 Domain Validation" src="https://github.com/user-attachments/assets/59c6c698-33b2-4d03-b79b-07045f809657" />
-</p>
-
+<img width="683" height="867" alt="domain membership" src="https://github.com/user-attachments/assets/6aaa6960-f0ea-455c-8838-c56baeca58b1" />
+  </p>
 <p align="center">
-  <em>PowerShell verification confirming WIN11-ALPHA6-01 domain membership in CMDCenter.Alpha6.net, SYSVOL connectivity, and IT Users security group membership.</em>
+  <em>Domain Validation</em>
 </p>
-
 This project continues to strengthen my hands-on experience in virtualization, network administration, cybersecurity, and enterprise IT infrastructure.
 
 ### Help Desk and Technical Support
