@@ -90,7 +90,7 @@ I configured static IPv4 addressing for Kali rather than relying on DHCP.
 </p>
 
 <p align="center">
-  <em>Static IPv4 address configuration.</em>
+  <em>Seperate Network Bridges for vmbr1(CMD Center) & Kali Linux(vmbr2) with firewall=1(ACTIVE).</em>
 </p>
 
 ### Network Verification
