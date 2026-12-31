@@ -19,7 +19,7 @@ Once I installed my home lab infrastructure, I configured four separate IPv4 sub
 |---|---|---|
 | Linksys Router | 192.168.1.1 | Internet gateway |
 | HP OmniBook | 192.168.1.197 | Management workstation and Hyper-V host |
-| SODOLA Managed Switch | — | Physical network connectivity and VLAN management |
+| SODOLA Managed Switch | 192.168.1.2 | Physical network connectivity and VLAN management |
 | Proxmox pve01 | 192.168.1.250 | Hypervisor, router, firewall and NAT |
 | AD-LAB-NAT | 192.168.2.1 | Hyper-V NAT gateway |
 | Windows 11 Pro | 192.168.2.52 | Alpha6 domain workstation |
@@ -104,7 +104,7 @@ apt update
 apt install iptables iptables-persistent netfilter-persistent
 ```
 <p align="center">
-  <img src="./image-3.png" alt="Firewall package installation" />
+  <img width="1674" height="723" alt="iptablesinstallation" src="https://github.com/user-attachments/assets/d4c654fd-b5e4-4c41-a5f1-dcbba82887ef" />
 </p>
 
 ### Enable IPv4 Forwarding
@@ -135,7 +135,7 @@ The Linux routing table determines the destination path of network traffic, whil
 - Block remaining unauthorized forwarding traffic entering or leaving the server networks.
 
 <p align="center">
-  <img src="./image-5.png" alt="IP route and iptables verification" />
+  <img width="885" height="509" alt="proxmox routing and NAT" src="https://github.com/user-attachments/assets/ac7c20d4-d393-4c2f-89fc-2c810c8c85da" />
 </p>
 
 <p align="center">
@@ -277,9 +277,11 @@ Test-NetConnection 127.0.0.1 -Port 13389
 Test-NetConnection 127.0.0.1 -Port 23389
 ```
 <p align="center">
-  <img src="./image-8.png" alt="SSH tunnel verification" />
+  <img width="1919" height="1032" alt="Screenshot 2026-12-26 200352" src="https://github.com/user-attachments/assets/ada3baea-c629-435a-b83f-a1d17d5ad992" />
 </p>
-
+<p align="center">
+RDP Login to Kali Linux & Windows Server via ssh 
+</p>
 ## Phase 6 - Hyper-V Network Integration
 
 I integrated my Hyper-V Windows 11 Pro workstation with the Alpha6 domain using an internal virtual switch named AD-LAB-NAT and Windows Network Address Translation.
