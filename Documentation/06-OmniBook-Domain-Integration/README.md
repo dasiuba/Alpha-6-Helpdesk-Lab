@@ -7,10 +7,11 @@ I integrated my HP OmniBook management workstation into my new Alpha6 Active Dir
 The project involved configuring persistent network routing, stateful firewall exceptions, DNS resolution, domain authentication and local Hyper-V management permissions.
 
 <p align="center">
-<img width="1536" height="1024" alt="Designer (1)" src="https://github.com/user-attachments/assets/78f9eca6-9b03-4f9a-bbb3-659020654827" />
+    <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/e6880d9a-7ddb-482c-a4cc-0e8fd33167eb" />
 </p>
-
-> Configuration commands document the completed lab deployment. Verification commands can be used to inspect the current state; do not repeat configuration changes on an already operational system.
+<p align="center">
+ <em> Architecture overview of my Alpha6 home lab, integrating Microsoft Hyper-V and Proxmox VE across separate physical hosts. The environment includes a Windows 11 domain client, Windows Server 2025 Active Directory Domain Controller, and an isolated Kali Linux security-testing VM. Proxmox provides inter-subnet routing, stateful firewall controls, and NAT for the segmented 192.168.3.0/24 and 192.168.4.0/24 networks.</em>
+</p>
 
 ## Project Information
 
