@@ -7,7 +7,7 @@ I deployed a new Windows 11 Pro virtual machine on my HP OmniBook using Microsof
 The objective was to establish a domain-joined workstation within the Alpha6 Active Directory environment while preserving my existing Alpha5 virtual machines.
 
 <p align="center">
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/f9f7ed3e-41a3-43bf-bb7d-b244456d8651" />
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/172813c2-8c70-474b-a163-6460f7ea2576" />
 </p>
 <p align="center">
 This project demonstrates Windows operating system deployment, virtual networking, Active Directory integration, Group Policy administration and technical troubleshooting.
@@ -53,11 +53,11 @@ Get-VMSecurity -VMName "WIN11PRO#2"
 ```
 
 <p align="center">
-  <img width="1399" height="740" alt="Hyper-V Windows 11 virtual workstation" src="https://github.com/user-attachments/assets/98d41c83-10cb-4ac9-b66b-36034f973b3b" />
+   <img width="737" height="249" alt="image" src="https://github.com/user-attachments/assets/924567d0-0b61-44f9-a72c-2254c5b0fd76" />
 </p>
 
 <p align="center">
-  <em>Hyper-V Windows 11 Active Directory client on the 192.168.2.0/24 network, communicating with the Proxmox-hosted Windows Server 2025 domain controller on the 192.168.3.0/24 network.</em>
+  <em> Traceroute from Hyper-V Windows 11 Active Directory client on the 192.168.2.0/24 network, communicating with the Proxmox-hosted Windows Server 2025 domain controller on the 192.168.3.0/24 network.</em>
 </p>
 
 ### Installation Troubleshooting
@@ -317,11 +317,17 @@ mstsc /v:127.0.0.1:13389
 ```
 
 <p align="center">
-  <img width="1481" height="887" alt="Cross-platform Windows Server and Hyper-V administration" src="https://github.com/user-attachments/assets/4ddc22f1-8325-43d9-b790-159c169c8051" />
+ <img width="1918" height="1199" alt="image" src="https://github.com/user-attachments/assets/a5c89f4a-3626-4d9d-83e0-ae1594ba2ce3" />
 </p>
 
 <p align="center">
-  <em>Remote administration of Windows Server 2025 through an SSH tunnel, displaying server system information and Active Directory user verification alongside the existing Hyper-V environment.</em>
+  <em>PowerShell validation of a multi-host virtualization environment demonstrating IPv4 routing across three network segments:
+
+HP OmniBook: Windows management workstation hosting Hyper-V and the Windows 11 Alpha6 domain client (192.168.2.0/24).
+BOSGAME Mini PC: Dedicated Proxmox VE Type 1 hypervisor hosting Windows Server 2025 (CMDCenter), the Active Directory Domain Controller and DNS server (192.168.3.254).
+Physical Management Network: 192.168.1.0/24, connecting the OmniBook and Proxmox host.
+
+The screenshot documents host identification, IPv4 routing tables, and domain controller configuration across separate physical virtualization hosts..</em>
 </p>
 
 ## Phase 7 - Active Directory Computer Management
