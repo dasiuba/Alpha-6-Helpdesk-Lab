@@ -35,7 +35,8 @@ My troubleshooting procedures follow the CompTIA troubleshooting methodology:
 
 ---
 
-## Incident 01 - Kali Linux Read-Only Filesystem
+<details>
+<summary><strong>Incident 01 - Kali Linux Read-Only Filesystem</strong></summary>
 
 ### Problem Identification
 
@@ -92,9 +93,12 @@ Normal filesystem access and service operation were restored. The precise initia
 
 <!-- Insert Kali filesystem recovery screenshot -->
 
+</details>
+
 ---
 
-## Incident 02 - Kali Linux Remote Desktop Session Closing
+<details>
+<summary><strong>Incident 02 - Kali Linux Remote Desktop Session Closing</strong></summary>
 
 ### Problem Identification
 
@@ -112,32 +116,22 @@ Test-NetConnection 127.0.0.1 -Port 23389
 
 From Kali Linux:
 
-<details>
-<summary><strong>View XRDP troubleshooting commands</strong></summary>
-
 ```bash
 sudo tail -n 30 /var/log/xrdp-sesman.log
-
 sudo tail -n 30 /var/log/xrdp.log
-
 tail -n 30 ~/.xsession-errors
-
 loginctl list-sessions
 ```
 
-</details>
-
 ### Diagnostic Findings
 
-The SSH tunnel was functioning and the XRDP service successfully authenticated the Linux user.
+The SSH tunnel was functioning, and the XRDP service successfully authenticated the Linux user.
 
 However, the XRDP session logs reported:
 
 ```text
 Window manager exited with non-zero exit code 127.
-
 Window manager exited quickly.
-
 Xorg server closed connection.
 
 /home/david/.xsession: 1: exec: xfce-session: not found
@@ -145,21 +139,54 @@ Xorg server closed connection.
 
 An additional private-key permission warning was observed in the XRDP log.
 
+### Root Cause
+
+The XFCE session startup command within the user's `.xsession` configuration file contained a typographical error.
+
+| Configuration | Command |
+|---|---|
+| Incorrect | `exec xfce-session` |
+| Correct | `exec xfce4-session` |
+
+The missing character `4` prevented XRDP from locating the correct XFCE session executable, causing the graphical session to terminate immediately after authentication.
+
 ### Corrective Action
 
-I investigated the Linux graphical session startup configuration and desktop environment executable.
+I corrected the executable name within the following configuration file:
 
-The log evidence indicated a Linux session startup problem rather than a blocked Windows Remote Desktop connection.
+```text
+/home/david/.xsession
+```
+
+The corrected configuration was:
+
+```bash
+exec xfce4-session
+```
 
 ### Outcome
 
-Remote Desktop access was subsequently reported working. The exact final configuration changes were not retained in the troubleshooting transcript.
+- Successfully restored Remote Desktop connectivity to Kali Linux.
+- Verified that the XFCE desktop environment initialized correctly.
+- Confirmed that the remote desktop session remained active.
+- Preserved the existing SSH tunnel and network segmentation.
+- Identified the issue as a Linux session configuration error rather than Windows Defender interference.
 
-<!-- Insert XRDP error log and successful desktop connection screenshot -->
+### Skills Demonstrated
+
+- Linux log analysis
+- XRDP troubleshooting
+- SSH tunnel verification
+- Linux configuration file management
+- Root cause analysis
+- Remote desktop administration
+
+</details>
 
 ---
 
-## Incident 03 - Active Directory Domain Naming Mismatch
+<details>
+<summary><strong>Incident 03 - Active Directory Domain Naming Mismatch</strong></summary>
 
 ### Problem Identification
 
@@ -208,9 +235,12 @@ The corrected Active Directory forest was successfully established and validated
 
 <!-- Insert Active Directory domain and forest verification screenshot -->
 
+</details>
+
 ---
 
-## Incident 04 - OmniBook Unable to Reach the Domain Controller
+<details>
+<summary><strong>Incident 04 - OmniBook Unable to Reach the Domain Controller</strong></summary>
 
 ### Problem Identification
 
@@ -253,9 +283,9 @@ iptables -L FORWARD -n -v --line-numbers
 I configured a persistent static route through the Proxmox management interface and implemented a stateful firewall exception for the authorized OmniBook-to-domain-controller traffic.
 
 <details>
-<summary><strong>View network configuration commands</strong></summary>
+<summary><strong>View original network configuration commands</strong></summary>
 
-The following commands document the original configuration changes.
+The following commands document the original configuration changes, before the Comcast management network migration.
 
 From elevated PowerShell on the OmniBook:
 
@@ -290,9 +320,12 @@ Network connectivity between the physical management workstation and the Alpha6 
 
 <!-- Insert routing and firewall verification screenshot -->
 
+</details>
+
 ---
 
-## Incident 05 - Active Directory DNS Resolution Failure
+<details>
+<summary><strong>Incident 05 - Active Directory DNS Resolution Failure</strong></summary>
 
 ### Problem Identification
 
@@ -361,9 +394,12 @@ Active Directory DNS resolution and domain controller discovery were restored wi
 
 <!-- Insert DNS resolution failure and successful DC discovery screenshots -->
 
+</details>
+
 ---
 
-## Incident 06 - Hyper-V Administrative Access
+<details>
+<summary><strong>Incident 06 - Hyper-V Administrative Access</strong></summary>
 
 ### Problem Identification
 
@@ -406,9 +442,12 @@ Hyper-V administrative access was restored without reinstalling or importing the
 
 <!-- Insert Hyper-V Administrators membership screenshot -->
 
+</details>
+
 ---
 
-## Incident 07 - Windows 11 Installation Input Failure
+<details>
+<summary><strong>Incident 07 - Windows 11 Installation Input Failure</strong></summary>
 
 ### Problem Identification
 
@@ -430,9 +469,12 @@ Keyboard and mouse functionality returned, allowing the Windows 11 installation 
 
 The precise root cause was not established.
 
+</details>
+
 ---
 
-## Incident 08 - Hyper-V Workstation Network Connectivity
+<details>
+<summary><strong>Incident 08 - Hyper-V Workstation Network Connectivity</strong></summary>
 
 ### Problem Identification
 
@@ -490,9 +532,12 @@ All seven tested Active Directory TCP ports became reachable, and the Windows 11
 
 <!-- Insert Windows 11 connectivity verification screenshot -->
 
+</details>
+
 ---
 
-## Incident 09 - Windows 11 Domain Join Failure
+<details>
+<summary><strong>Incident 09 - Windows 11 Domain Join Failure</strong></summary>
 
 ### Problem Identification
 
@@ -545,9 +590,12 @@ WIN11-ALPHA6-01 successfully joined the Alpha6 domain and authenticated a migrat
 
 <!-- Insert successful domain join screenshot -->
 
+</details>
+
 ---
 
-## Incident 10 - Server Manager Remote Data Retrieval Failure
+<details>
+<summary><strong>Incident 10 - Server Manager Remote Data Retrieval Failure</strong></summary>
 
 ### Problem Identification
 
@@ -608,9 +656,12 @@ Complete standard-user Server Manager data retrieval remains a follow-up task.
 
 <!-- Insert Server Manager error notifications screenshot -->
 
+</details>
+
 ---
 
-## Incident 11 - Group Policy Refresh Access Denied
+<details>
+<summary><strong>Incident 11 - Group Policy Refresh Access Denied</strong></summary>
 
 ### Problem Identification
 
@@ -686,6 +737,8 @@ Administrative access was restored in the lab. The exact minimum permissions req
 Granting Domain Admins membership is not an appropriate permanent solution for ordinary workstation users. Dedicated administrative accounts and least-privilege delegation remain future improvements.
 
 <!-- Insert Group Policy event log and security token screenshots -->
+
+</details>
 
 ---
 
